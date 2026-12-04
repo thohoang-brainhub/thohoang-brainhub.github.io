@@ -1,8 +1,15 @@
+settings:
+  content:
+    merge: true
+media:
+  input: src/assets/images
+  output: /assets/images
 content:
   - name: articles
     label: Bài viết
     type: collection
     path: content/articles
+    filename: "{topic}-{slug}.json"
     format: json
     fields:
       - name: title
@@ -10,18 +17,28 @@ content:
         type: string
         required: true
       - name: topic
-        label: Slug chuyên mục
-        type: string
+        label: Chuyên mục
+        type: select
         required: true
+        options:
+          values:
+            - { name: marketing, label: Marketing }
+            - { name: ai-agent, label: AI Agent }
+            - { name: local-ai, label: Local AI }
+            - { name: review, label: Review }
+            - { name: cong-nghe, label: Công Nghệ }
       - name: slug
-        label: Đường dẫn
+        label: Đường dẫn bài viết
         type: string
         required: true
+        pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
       - name: summary
-        label: Mô tả
+        label: Mô tả SEO
         type: text
         required: true
       - name: body
-        label: Nội dung
+        label: Nội dung bài viết
         type: rich-text
         required: true
+        options:
+          format: markdown
