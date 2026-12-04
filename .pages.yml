@@ -42,3 +42,52 @@ content:
         required: true
         options:
           format: markdown
+
+  - name: categories
+    label: Danh mục tin tức
+    type: file
+    path: src/_data/topics.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: Tên chuyên mục
+        type: string
+        required: true
+      - name: slug
+        label: Đường dẫn chuyên mục
+        type: string
+        required: true
+        description: Slug phải trùng với giá trị Chuyên mục trong bài viết. Đổi slug sẽ đổi URL.
+      - name: desc
+        label: Giới thiệu chuyên mục
+        type: text
+  - name: pages
+    label: Trang
+    type: group
+    items:
+      - name: home
+        label: Trang chủ
+        type: file
+        path: src/index.njk
+        format: code
+      - name: news
+        label: Trang tin tức
+        type: file
+        path: src/tin-tuc.njk
+        format: code
+      - name: resources
+        label: Tài nguyên
+        type: file
+        path: src/tai-nguyen.njk
+        format: code
+      - name: about
+        label: Giới thiệu
+        type: file
+        path: src/gioi-thieu.njk
+        format: code
+      - name: contact
+        label: Liên hệ
+        type: file
+        path: src/lien-he.njk
+        format: code
