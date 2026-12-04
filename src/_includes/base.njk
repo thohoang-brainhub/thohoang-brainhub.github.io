@@ -1,1 +1,50 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title or topic.name or post.title }} | Thọ Hoàng – Brainhub</title><meta name="description" content="{{ description or topic.desc or post.summary or 'Kiến thức và công cụ cho người làm marketing tại Việt Nam.' | escape }}">{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css"></head><body><header><a href="/">Thọ Hoàng <b>/ Brainhub</b></a><nav><a href="/#kien-thuc">Kiến thức</a><a href="/tai-nguyen/">Tài nguyên</a><a href="/gioi-thieu/">Giới thiệu</a><a href="/lien-he/">Liên hệ</a></nav></header><main data-pagefind-body>{{content|safe}}</main><footer>Thọ Hoàng – Brainhub</footer></body></html>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title or topic.name or post.title }} | Thọ Hoàng – Brainhub</title><meta name="description" content="{{ description or topic.desc or post.summary or 'Kiến thức và công cụ cho người làm marketing tại Việt Nam.' | escape }}">{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css"></head><body><header><a href="/">Thọ Hoàng <b>/ Brainhub</b></a><nav aria-label="Menu chính">
+<a href="/marketing/">Marketing</a>
+<a href="/ai-agent/">AI Agent</a>
+<a href="/local-ai/">Local AI</a>
+<a href="/review/">Review</a>
+<a href="/cong-nghe/">Công Nghệ</a>
+<a href="/gioi-thieu/">Giới Thiệu</a>
+<a href="/lien-he/">Liên Hệ</a>
+<form id="site-search" role="search">
+<input name="q" type="search" aria-label="Tìm bài viết" placeholder="Tìm bài viết…" required>
+<button type="submit">Tìm</button>
+</form>
+</nav></header><main data-pagefind-body>{{content|safe}}</main><footer>Thọ Hoàng – Brainhub</footer><dialog id="search-dialog" aria-labelledby="search-title" style="width:min(42rem,90vw);max-height:80vh">
+<form method="dialog"><button>Đóng</button></form>
+<h2 id="search-title">Kết quả tìm kiếm</h2>
+<div id="search-results" aria-live="polite"></div>
+</dialog>
+<script type="module">
+const form = document.querySelector('#site-search');
+const dialog = document.querySelector('#search-dialog');
+const results = document.querySelector('#search-results');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const query = form.elements.q.value.trim();
+  if (!query) return;
+  dialog.showModal();
+  results.textContent = 'Đang tìm…';
+  try {
+    const pagefind = await import('/pagefind/pagefind.js');
+    const search = await pagefind.search(query);
+    const matches = await Promise.all(search.results.slice(0, 15).map(result => result.data()));
+    if (!matches.length) {
+      results.textContent = 'Không tìm thấy kết quả.';
+      return;
+    }
+    const list = document.createElement('ul');
+    for (const match of matches) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = match.url;
+      link.textContent = match.meta.title || match.url;
+      item.append(link);
+      list.append(item);
+    }
+    results.replaceChildren(list);
+  } catch {
+    results.textContent = 'Tìm kiếm chưa tải được. Vui lòng thử lại.';
+  }
+});
+</script></body></html>
