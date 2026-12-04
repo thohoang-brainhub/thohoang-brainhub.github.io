@@ -1,0 +1,9 @@
+---
+layout: base.njk
+pagination:
+  data: topics
+  size: 1
+  alias: topic
+permalink: "/{{topic.slug}}/"
+---
+<h1>{{topic.name}}</h1><p>{{topic.desc}}</p>{% for p in posts %}{% if p.topic == topic.slug %}<a href="/{{p.topic}}/{{p.slug}}/">{{p.title}}</a>{% endif %}{% endfor %}

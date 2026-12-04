@@ -1,0 +1,1 @@
+const fs=require('node:fs');module.exports=fs.readdirSync('content/articles').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('content/articles/'+f)));

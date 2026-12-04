@@ -1,0 +1,9 @@
+---
+layout: base.njk
+pagination:
+  data: posts
+  size: 1
+  alias: post
+permalink: "/{{post.topic}}/{{post.slug}}/"
+---
+<article><a href="/{{post.topic}}/">Về chuyên mục</a><h1>{{post.title}}</h1>{{post.body|markdown|safe}}<p>Tác giả · <a href="/gioi-thieu/">Thọ Hoàng</a></p><a href="/tai-nguyen/">Tải mẫu thực hành</a></article>

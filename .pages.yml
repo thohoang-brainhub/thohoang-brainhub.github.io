@@ -1,0 +1,27 @@
+content:
+  - name: articles
+    label: Bài viết
+    type: collection
+    path: content/articles
+    format: json
+    fields:
+      - name: title
+        label: Tiêu đề
+        type: string
+        required: true
+      - name: topic
+        label: Slug chuyên mục
+        type: string
+        required: true
+      - name: slug
+        label: Đường dẫn
+        type: string
+        required: true
+      - name: summary
+        label: Mô tả
+        type: text
+        required: true
+      - name: body
+        label: Nội dung
+        type: rich-text
+        required: true

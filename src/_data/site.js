@@ -1,0 +1,1 @@
+module.exports={base:(process.env.SITE_URL||'https://thohoang-brainhub.github.io').replace(/\/$/,''), ga:process.env.GA4_MEASUREMENT_ID, verification:process.env.GSC_VERIFICATION};

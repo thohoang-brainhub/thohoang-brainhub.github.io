@@ -1,0 +1,5 @@
+---
+layout: base.njk
+title: Kiến thức và công cụ thực hành
+---
+<h1>Marketing và AI trong công việc hằng ngày</h1><p>Thọ Hoàng chia sẻ cách đo hiệu quả marketing, thiết kế quy trình AI và chọn công cụ cho doanh nghiệp nhỏ.</p><div class="buttons"><a class="cta" href="#kien-thuc">Khám phá kiến thức</a><a href="/tai-nguyen/">Nhận bộ tài nguyên</a></div><h2 id="kien-thuc">Năm chuyên mục</h2><section>{% for t in topics %}<a href="/{{t.slug}}/"><strong>{{t.name}}</strong><br>{{t.desc}}</a>{% endfor %}</section><h2>Bài viết nổi bật</h2><section>{% for p in posts %}<a href="/{{p.topic}}/{{p.slug}}/">{{p.title}}</a>{% endfor %}</section>
