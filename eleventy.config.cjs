@@ -6,6 +6,26 @@ module.exports = function(config) {
   });
 
   const markdown = require("markdown-it")();
+  const renderLink = markdown.renderer.rules.link_open;
+  markdown.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
+    const token = tokens[index];
+    const href = token.attrGet("href");
+    const site = new URL("https://thohoang-brainhub.github.io/");
+    let destination;
+    try {
+      destination = new URL(href || "", site);
+    } catch {
+      return renderer.renderToken(tokens, index, options);
+    }
+    if (["https:", "http:"].includes(destination.protocol) && destination.hostname !== site.hostname) {
+      const relations = new Set((token.attrGet("rel") || "").split(/\s+/).filter(Boolean));
+      relations.add("nofollow");
+      token.attrSet("rel", [...relations].join(" "));
+    }
+    return renderLink
+      ? renderLink(tokens, index, options, env, renderer)
+      : renderer.renderToken(tokens, index, options);
+  };
   config.addFilter("markdown", value => {
     const links = [];
     const source = String(value || "").replace(
