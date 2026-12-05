@@ -14,7 +14,7 @@ eleventyComputed:
 <article>
 <h1>{{ post.title | escape }}</h1>
 <p>Tác giả · <a href="/gioi-thieu/">Thọ Hoàng</a></p>
-{{ post.body | markdown | safe }}
+{{ post.body | markdown(post.title) | safe }}
 <ul class="post-tags" aria-label="Thẻ bài viết">
 {% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}
 </ul>
