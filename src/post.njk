@@ -4,20 +4,23 @@ pagination:
   data: posts
   size: 1
   alias: post
-permalink: "/{{post.topic}}/{{post.slug}}/"
+permalink: "{{ post.url }}"
 eleventyComputed:
   title: "{{ post.title }}"
   description: "{{ post.summary }}"
 ---
-{% for entry in topics %}{% if entry.slug == post.topic %}{% set topicName = entry.name %}{% endif %}{% endfor %}
-<nav aria-label="Đường dẫn"><a href="/">Trang chủ</a><a href="/tin-tuc/">Tin tức</a><a href="/{{ post.topic }}/">{{ topicName or post.topic }}</a></nav>
+{% for entry in topics %}{% if entry.slug == post.category %}{% set topicName = entry.name %}{% endif %}{% endfor %}
+<nav aria-label="Đường dẫn"><a href="/">Trang chủ</a><a href="/tin-tuc/">Tin tức</a><a href="/{{ post.category }}/">{{ topicName or post.category }}</a></nav>
 <article>
 <h1>{{ post.title | escape }}</h1>
 <p>Tác giả · <a href="/gioi-thieu/">Thọ Hoàng</a></p>
 {{ post.body | markdown | safe }}
+<ul class="post-tags" aria-label="Thẻ bài viết">
+{% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+</ul>
 </article>
 <aside aria-label="Đọc tiếp">
 <h2>Bài viết liên quan</h2>
-<section>{% set count = 0 %}{% for item in posts %}{% if item.topic == post.topic and item.slug != post.slug and count < 4 %}{% set count = count + 1 %}<a href="/{{ item.topic }}/{{ item.slug }}/">{{ item.title | escape }}</a>{% endif %}{% endfor %}</section>
-<p><a href="/{{ post.topic }}/">Xem chuyên mục</a> · <a href="/tai-nguyen/">Tài nguyên</a></p>
+<section>{% set count = 0 %}{% for item in posts %}{% if item.category == post.category and item.slug != post.slug and count < 4 %}{% set count = count + 1 %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% endif %}{% endfor %}</section>
+<p><a href="/{{ post.category }}/">Xem chuyên mục</a> · <a href="/tai-nguyen/">Tài nguyên</a></p>
 </aside>
