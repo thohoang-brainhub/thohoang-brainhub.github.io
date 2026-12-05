@@ -154,3 +154,10 @@ textarea { resize: vertical; }
   .breadcrumb > a { display: inline-flex; min-height: 44px; align-items: center; }
   #search-dialog { padding: 16px; }
 }
+
+.not-found { max-width: 720px; margin: clamp(48px, 9vw, 104px) auto; text-align: center; }
+.not-found .lede { margin: 16px auto 0; }
+.not-found .buttons { justify-content: center; }
+.post-share { max-width: 720px; margin: 28px auto 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.post-share > strong { display: block; margin-bottom: 12px; }
+.post-share .buttons { margin: 0; }

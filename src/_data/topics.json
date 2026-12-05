@@ -13,10 +13,5 @@
     "name": "Review",
     "slug": "review",
     "desc": "So sánh chi phí sử dụng công cụ"
-  },
-  {
-    "name": "Công nghệ",
-    "slug": "cong-nghe",
-    "desc": "Kiểm tra một lần xuất bản website"
   }
 ]
