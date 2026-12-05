@@ -7,6 +7,39 @@ title: Kiến thức và công cụ thực hành
   <p>Thọ Hoàng chia sẻ cách đo hiệu quả marketing, thiết kế quy trình AI và chọn công cụ cho doanh nghiệp nhỏ.</p>
   <div class="buttons"><a class="button primary" href="/tin-tuc/">Khám phá bài viết</a></div>
 </div>
+<section class="home-category" aria-labelledby="heading-latest">
+  <div class="category-heading">
+    <h2 id="heading-latest">Mới nhất</h2>
+    <a href="/tin-tuc/">Xem tất cả →</a>
+  </div>
+  <div class="cards">
+    {% for item in posts %}
+      {% if loop.index <= 6 %}{% include "card.njk" %}{% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% set rankings = [
+  { id: "popular", title: "Được Ưa Chuộng", urls: articleViews.allTime },
+  { id: "trending", title: "Đang Hot", urls: articleViews.lastSevenDays }
+] %}
+{% for ranking in rankings %}
+<section class="home-category" aria-labelledby="heading-{{ ranking.id }}">
+  <div class="category-heading"><h2 id="heading-{{ ranking.id }}">{{ ranking.title }}</h2></div>
+  {% if ranking.urls and ranking.urls.length %}
+    <div class="cards">
+      {% for url in ranking.urls %}
+        {% if loop.index <= 3 %}
+          {% for item in posts %}
+            {% if item.url == url %}{% include "card.njk" %}{% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="lede">Chưa có dữ liệu lượt xem để xếp hạng.</p>
+  {% endif %}
+</section>
+{% endfor %}
 {% for topic in topics %}
 <section class="home-category" id="{{ topic.slug }}" aria-labelledby="heading-{{ topic.slug }}">
   <div class="category-heading">
