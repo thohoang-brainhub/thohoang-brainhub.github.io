@@ -1,52 +1,35 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title or topic.name or post.title }} | Thọ Hoàng – Brainhub</title><meta name="description" content="{{ (description or topic.desc or post.summary or 'Kiến thức và công cụ cho người làm marketing tại Việt Nam.') | escape }}">{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css">{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head><body><header><a href="/">Thọ Hoàng <b>/ Brainhub</b></a><nav aria-label="Menu chính">
-<a href="/marketing/">Marketing</a>
-<a href="/ai-agent/">AI Agent</a>
-<a href="/review/">Review</a>
-<a href="/cong-nghe/">Công Nghệ</a>
-<form id="site-search" role="search">
-<input name="q" type="search" aria-label="Tìm bài viết" placeholder="Tìm bài viết…" required>
-<button type="submit">Tìm</button>
-</form>
-</nav></header><main data-pagefind-body>{{content|safe}}</main><footer>Thọ Hoàng – Brainhub
-<nav aria-label="Menu chân trang" style="justify-content:flex-start">
-<a href="/gioi-thieu/">Giới Thiệu</a>
-<a href="/lien-he/">Liên Hệ</a>
-</nav>
-</footer><dialog id="search-dialog" aria-labelledby="search-title" style="width:min(42rem,90vw);max-height:80vh">
-<form method="dialog"><button>Đóng</button></form>
-<h2 id="search-title">Kết quả tìm kiếm</h2>
-<div id="search-results" aria-live="polite"></div>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ (title or topic.name or post.title) | escape }} | Thọ Hoàng – Brainhub</title><meta name="description" content="{{ (description or topic.desc or post.summary or 'Kiến thức và công cụ cho người làm marketing tại Việt Nam.') | escape }}">{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=studio"><script type="module" src="/assets/site.js"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
+<body>
+<a class="skip" href="#main">Đến nội dung</a>
+<header class="site-header">
+  <div class="frame header-row">
+    <a class="wordmark" href="/">Thọ Hoàng <b>/ Brainhub</b></a>
+    <nav class="desktop-nav" aria-label="Menu chính">{% include "menu.njk" %}</nav>
+    <button class="search-open icon-button" type="button" aria-label="Mở tìm kiếm" aria-haspopup="dialog">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    </button>
+    <details class="mobile-nav">
+      <summary class="icon-button" aria-label="Menu chính"><span aria-hidden="true">☰</span></summary>
+      <nav aria-label="Menu điện thoại">{% include "menu.njk" %}<a href="/lien-he/">Liên hệ</a></nav>
+    </details>
+  </div>
+</header>
+<main class="frame" id="main" data-pagefind-body>{{ content | safe }}</main>
+<footer class="site-footer">
+  <div class="frame">
+    <div class="footer-grid">
+      <div><strong>Brainhub — Space to Share</strong><p>Chia sẻ kiến thức marketing, SEO và AI có thể áp dụng vào công việc.</p></div>
+      <nav aria-label="Chuyên mục chân trang"><strong>Chuyên mục</strong>{% for entry in topics %}<a href="/{{ entry.slug }}/">{{ entry.name | escape }}</a>{% endfor %}</nav>
+      <nav aria-label="Kết nối"><strong>Thông tin và kết nối</strong><a href="/gioi-thieu/">Giới thiệu</a><a href="/tai-nguyen/">Kho tài nguyên</a><a href="/lien-he/">Liên hệ</a><a href="mailto:contact@brainhub.vn">Contact@brainhub.vn</a></nav>
+    </div>
+    <p class="copyright">Copyright © 2026 Brainhub. All rights reserved.</p>
+  </div>
+</footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="dialog-heading"><div><h2 id="search-title">Tìm bài viết</h2><p id="search-count" role="status"></p></div>
+    <form method="dialog"><button class="icon-button" aria-label="Đóng tìm kiếm">×</button></form>
+  </div>
+  <form id="site-search" role="search"><input name="q" type="search" aria-label="Từ khóa tìm kiếm" placeholder="Nhập từ khóa…" required autofocus><button class="button primary">Tìm</button></form>
+  <div id="search-results" aria-busy="false"></div>
 </dialog>
-<script type="module">
-const form = document.querySelector('#site-search');
-const dialog = document.querySelector('#search-dialog');
-const results = document.querySelector('#search-results');
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  const query = form.elements.q.value.trim();
-  if (!query) return;
-  dialog.showModal();
-  results.textContent = 'Đang tìm…';
-  try {
-    const pagefind = await import('/pagefind/pagefind.js');
-    const search = await pagefind.search(query);
-    const matches = await Promise.all(search.results.slice(0, 15).map(result => result.data()));
-    if (!matches.length) {
-      results.textContent = 'Không tìm thấy kết quả.';
-      return;
-    }
-    const list = document.createElement('ul');
-    for (const match of matches) {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = match.url;
-      link.textContent = match.meta.title || match.url;
-      item.append(link);
-      list.append(item);
-    }
-    results.replaceChildren(list);
-  } catch {
-    results.textContent = 'Tìm kiếm chưa tải được. Vui lòng thử lại.';
-  }
-});
-</script></body></html>
+</body></html>
