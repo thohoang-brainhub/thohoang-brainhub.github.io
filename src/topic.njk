@@ -9,8 +9,10 @@ eleventyComputed:
   title: "{{ topic.name }}"
   description: "{{ topic.desc }}"
 ---
-<nav aria-label="Đường dẫn"><a href="/">Trang chủ</a><a href="/tin-tuc/">Tin tức</a><span aria-current="page">{{ topic.name | escape }}</span></nav>
+<nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><a href="/tin-tuc/">Tin tức</a><span aria-current="page">{{ topic.name | escape }}</span></nav>
 <h1>{{ topic.name | escape }}</h1>
-<p>{{ topic.desc | escape }}</p>
-<h2>Bài viết trong chuyên mục</h2>
-<section class="news-grid">{% for item in posts %}{% if not topic or item.category == topic.slug %}<a href="{{ item.url }}"><strong>{{ item.title | escape }}</strong><p>{{ item.summary | escape }}</p></a>{% endif %}{% endfor %}</section>
+<p class="lede">{{ topic.desc | escape }}</p>
+{% include "tabs.njk" %}
+<div class="cards">
+{% for item in posts %}{% if not topic or item.category == topic.slug %}{% include "card.njk" %}{% endif %}{% endfor %}
+</div>
