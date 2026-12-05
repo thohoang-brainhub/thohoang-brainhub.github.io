@@ -42,7 +42,7 @@ module.exports = fs.readdirSync("content/articles")
       ...(Array.isArray(post.tags) ? post.tags : inferredTags),
       categoryTags[category] || category
     ].filter(tag => typeof tag === "string" && tag.trim()).map(tag => tag.trim()))];
-    const categoryName = topics.find(topic => topic.slug === category)?.name || category;
+    const categoryName = topics.find(topic => topic.slug === category)?.name || categoryTags[category] || category;
     const dates = articleDates[file] || {};
     const datePublished = post.datePublished || dates.datePublished;
     const dateModified = post.dateModified || dates.dateModified || datePublished;
