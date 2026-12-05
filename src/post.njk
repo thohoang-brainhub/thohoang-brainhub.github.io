@@ -10,25 +10,58 @@ eleventyComputed:
   description: "{{ post.summary }}"
 ---
 <nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><a href="/tin-tuc/">Tin tức</a>{% if post.category != "cong-nghe" %}<a href="/{{ post.category }}/">{{ post.categoryName | escape }}</a>{% else %}<span>{{ post.categoryName | escape }}</span>{% endif %}<span aria-current="page">{{ post.title | escape }}</span></nav>
-<article class="reading">
-  <span class="eyebrow" data-pagefind-meta="category">{{ post.categoryName | escape }}</span>
-  <h1>{{ post.title | escape }}</h1>
-  <div class="metadata byline"><a href="/gioi-thieu/">Thọ Hoàng</a>{% if post.updatedLabel %}<span>Cập nhật <time datetime="{{ (post.dateModified or post.datePublished) | escape }}">{{ post.updatedLabel | escape }}</time></span>{% endif %}<span>{{ post.readMinutes }} phút đọc</span></div>
-  <nav class="toc" aria-label="Mục lục" hidden data-pagefind-ignore><strong>Mục lục</strong><ol></ol></nav>
-  <div class="prose">{{ post.body | markdown(post.title) | safe }}</div>
-  <ul class="post-tags" aria-label="Thẻ bài viết">
-  {% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}
-  </ul>
-  <div class="author-note"><strong><a href="/gioi-thieu/">Thọ Hoàng</a></strong><p>Chia sẻ kinh nghiệm triển khai marketing, SEO và AI trong công việc.</p></div>
-</article>
-<nav class="post-share" aria-label="Chia sẻ bài viết" data-pagefind-ignore>
-  <strong>Chia sẻ bài viết</strong>
-  <div class="buttons">
-    <a class="button secondary" href="https://www.facebook.com/sharer/sharer.php?u={{ site.base }}{{ page.url }}" target="_blank" rel="nofollow noopener noreferrer">Facebook</a>
-    <a class="button secondary" href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.base }}{{ page.url }}" target="_blank" rel="nofollow noopener noreferrer">LinkedIn</a>
-    <a class="button secondary" href="https://twitter.com/intent/tweet?url={{ site.base }}{{ page.url }}" target="_blank" rel="nofollow noopener noreferrer">X</a>
+<style>
+  .post-layout { display: grid; gap: clamp(24px, 4vw, 48px); }
+  .post-content { min-width: 0; }
+  .latest-sidebar {
+    align-self: start;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .latest-sidebar h2 { font-size: 1.25rem; }
+  .latest-sidebar ul { list-style: none; margin: 12px 0 0; padding: 0; }
+  .latest-sidebar li + li { border-top: 1px solid var(--line); }
+  .latest-sidebar a { display: flex; align-items: center; min-height: 44px; padding-block: 10px; }
+  @media (min-width: 960px) {
+    .post-layout { grid-template-columns: minmax(0, 1fr) minmax(240px, 290px); }
+  }
+</style>
+<div class="post-layout">
+  <div class="post-content">
+    <article class="reading">
+      <span class="eyebrow" data-pagefind-meta="category">{{ post.categoryName | escape }}</span>
+      <h1>{{ post.title | escape }}</h1>
+      <div class="metadata byline"><a href="/gioi-thieu/">Thọ Hoàng</a>{% if post.updatedLabel %}<span>Cập nhật <time datetime="{{ (post.dateModified or post.datePublished) | escape }}">{{ post.updatedLabel | escape }}</time></span>{% endif %}<span>{{ post.readMinutes }} phút đọc</span></div>
+      <nav class="toc" aria-label="Mục lục" hidden data-pagefind-ignore><strong>Mục lục</strong><ol></ol></nav>
+      <div class="prose">{{ post.body | markdown(post.title) | safe }}</div>
+      <ul class="post-tags" aria-label="Thẻ bài viết">
+      {% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+      <div class="author-note"><strong><a href="/gioi-thieu/">Thọ Hoàng</a></strong><p>Chia sẻ kinh nghiệm triển khai marketing, SEO và AI trong công việc.</p></div>
+    </article>
+    <nav class="post-share" aria-label="Chia sẻ bài viết" data-pagefind-ignore>
+      <strong>Chia sẻ bài viết</strong>
+      <div class="buttons">
+        <a class="button secondary" href="https://www.facebook.com/sharer/sharer.php?u={{ site.base }}{{ page.url }}" target="_blank" rel="nofollow noopener noreferrer">Facebook</a>
+        <a class="button secondary" href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.base }}{{ page.url }}" target="_blank" rel="nofollow noopener noreferrer">LinkedIn</a>
+        <a class="button secondary" href="https://twitter.com/intent/tweet?url={{ site.base }}{{ page.url }}" target="_blank" rel="nofollow noopener noreferrer">X</a>
+      </div>
+    </nav>
   </div>
-</nav>
+  <aside class="latest-sidebar" aria-labelledby="latest-sidebar-title" data-pagefind-ignore>
+    <h2 id="latest-sidebar-title">Bài viết mới nhất</h2>
+    <ul>
+      {% set shown = 0 %}
+      {% for item in posts %}
+        {% if shown < 6 and item.url != post.url %}
+          <li><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></li>
+          {% set shown = shown + 1 %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
 <aside class="related" aria-label="Đọc tiếp">
   <div class="category-heading"><h2>Bài viết liên quan</h2>{% if post.category != "cong-nghe" %}<a href="/{{ post.category }}/">Xem chuyên mục →</a>{% endif %}</div>
   <div class="cards">{% set count = 0 %}{% for item in posts %}{% if item.category == post.category and item.url != post.url and count < 3 %}{% set count = count + 1 %}{% include "card.njk" %}{% endif %}{% endfor %}</div>
