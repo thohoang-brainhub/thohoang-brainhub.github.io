@@ -66,7 +66,7 @@ module.exports = function(config) {
       ? renderLink(tokens, index, options, env, renderer)
       : renderer.renderToken(tokens, index, options);
   };
-  config.addFilter("markdown", value => {
+  config.addFilter("markdown", (value, articleTitle) => {
     const links = [];
     const source = String(value || "").replace(
       /<a\s+href="([^"]+)"\s+rel="nofollow">([^<]*)<\/a>/g,
@@ -77,7 +77,23 @@ module.exports = function(config) {
       }
     );
 
-    let html = markdown.render(source);
+    const env = {};
+    const tokens = markdown.parse(source, env);
+    const normalizeTitle = text => text.normalize("NFC").replace(/\s+/g, " ").trim();
+    const firstHeading = tokens[1];
+    if (
+      typeof articleTitle === "string" &&
+      tokens[0]?.tag === "h1" &&
+      firstHeading?.type === "inline" &&
+      normalizeTitle(firstHeading.content) === normalizeTitle(articleTitle)
+    ) {
+      tokens.splice(0, 3);
+    }
+    // The page template owns the H1. Keep other Markdown headings as sections.
+    for (const token of tokens) {
+      if (token.tag === "h1") token.tag = "h2";
+    }
+    let html = markdown.renderer.render(tokens, markdown.options, env);
     for (const link of links) {
       const safeHref = link.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
       const safeLabel = link.label.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
