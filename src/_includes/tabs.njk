@@ -1,0 +1,4 @@
+<nav class="category-tabs" aria-label="Lọc theo chuyên mục">
+  <a href="/tin-tuc/"{% if not topic %} aria-current="page"{% endif %}>Tất cả</a>
+  {% for entry in topics %}<a href="/{{ entry.slug }}/"{% if topic.slug == entry.slug %} aria-current="page"{% endif %}>{{ entry.name | escape }}</a>{% endfor %}
+</nav>

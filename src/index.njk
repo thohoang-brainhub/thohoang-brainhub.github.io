@@ -2,26 +2,24 @@
 layout: base.njk
 title: Kiến thức và công cụ thực hành
 ---
-<h1>Marketing và AI trong công việc hằng ngày</h1>
-<p>Thọ Hoàng chia sẻ cách đo hiệu quả marketing, thiết kế quy trình AI và chọn công cụ cho doanh nghiệp nhỏ.</p>
-<nav class="category-nav" aria-label="Chuyên mục">
-{% for topic in topics %}<a href="#{{ topic.slug }}">{{ topic.name | escape }}</a>{% endfor %}
-</nav>
+<div class="hero">
+  <h1>Marketing và AI trong công việc hằng ngày</h1>
+  <p>Thọ Hoàng chia sẻ cách đo hiệu quả marketing, thiết kế quy trình AI và chọn công cụ cho doanh nghiệp nhỏ.</p>
+  <div class="buttons"><a class="button primary" href="/tin-tuc/">Khám phá bài viết</a><a class="button secondary" href="/tai-nguyen/">Kho tài nguyên</a></div>
+</div>
 {% for topic in topics %}
 <section class="home-category" id="{{ topic.slug }}" aria-labelledby="heading-{{ topic.slug }}">
   <div class="category-heading">
     <h2 id="heading-{{ topic.slug }}">{{ topic.name | escape }}</h2>
-    <a href="/{{ topic.slug }}/" aria-label="Xem tất cả bài {{ topic.name | escape }}">Xem tất cả</a>
+    <a href="/{{ topic.slug }}/" aria-label="Xem tất cả bài {{ topic.name | escape }}">Xem tất cả →</a>
   </div>
-  <div class="home-posts">
+  <div class="cards">
     {% set shown = 0 %}
-    {% for post in posts %}
-      {% if post.category == topic.slug and shown < 6 %}
-      {% set shown = shown + 1 %}
-      <a href="{{ post.url }}"><strong>{{ post.title | escape }}</strong><p>{{ post.summary | escape }}</p></a>
+    {% for item in posts %}
+      {% if item.category == topic.slug and shown < 3 %}
+        {% set shown = shown + 1 %}{% include "card.njk" %}
       {% endif %}
     {% endfor %}
   </div>
 </section>
 {% endfor %}
-<div class="buttons"><a class="cta" href="/tin-tuc/">Xem tất cả bài viết</a><a href="/tai-nguyen/">Nhận bộ tài nguyên</a></div>

@@ -1,0 +1,6 @@
+<a class="article-card" href="{{ item.url }}">
+  <span class="eyebrow">{{ item.categoryName | escape }}</span>
+  <strong>{{ item.title | escape }}</strong>
+  <span class="card-summary">{{ item.summary | escape }}</span>
+  <span class="metadata">{% if item.datePublished %}<time datetime="{{ item.datePublished | escape }}">{{ item.publishedLabel | escape }}</time> • {% endif %}{{ item.readMinutes }} phút đọc</span>
+</a>

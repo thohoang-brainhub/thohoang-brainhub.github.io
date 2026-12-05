@@ -1,4 +1,16 @@
 const fs = require("node:fs");
+const topics = require("./topics.json");
+const articleDates = require("./article-dates.json");
+const segmenter = new Intl.Segmenter("vi", { granularity: "word" });
+const dateFormatter = new Intl.DateTimeFormat("vi-VN", {
+  dateStyle: "short",
+  timeZone: "Asia/Ho_Chi_Minh"
+});
+
+function formatDate(value) {
+  const date = new Date(value);
+  return value && Number.isFinite(date.getTime()) ? dateFormatter.format(date) : "";
+}
 
 const tagRules = [
   ["SEO", /\bseo\b/i],
@@ -30,5 +42,14 @@ module.exports = fs.readdirSync("content/articles")
       ...(Array.isArray(post.tags) ? post.tags : inferredTags),
       categoryTags[category] || category
     ].filter(tag => typeof tag === "string" && tag.trim()).map(tag => tag.trim()))];
-    return { ...post, category, tags, url: `/${post.topic}/${post.slug}/` };
-  });
+    const categoryName = topics.find(topic => topic.slug === category)?.name || category;
+    const dates = articleDates[file] || {};
+    const datePublished = post.datePublished || dates.datePublished;
+    const dateModified = post.dateModified || dates.dateModified || datePublished;
+    const words = [...segmenter.segment(post.body)].filter(segment => segment.isWordLike).length;
+    const readMinutes = Math.max(1, Math.ceil(words / 220));
+    return { ...post, category, categoryName, tags, datePublished, dateModified,
+      publishedLabel: formatDate(datePublished), updatedLabel: formatDate(dateModified),
+      readMinutes, url: `/${post.topic}/${post.slug}/` };
+  })
+  .sort((a, b) => (b.datePublished || "").localeCompare(a.datePublished || "") || a.title.localeCompare(b.title, "vi"));

@@ -2,8 +2,10 @@
 layout: base.njk
 title: Tin tức
 ---
+<nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-current="page">Tin tức</span></nav>
 <h1>Tin tức</h1>
-<p>Khám phá các bài viết về marketing, AI và công nghệ theo chuyên mục.</p>
-<nav aria-label="Chuyên mục tin tức">{% for entry in topics %}<a href="/{{ entry.slug }}/">{{ entry.name | escape }}</a>{% endfor %}</nav>
-<h2>Tất cả bài viết</h2>
-<section class="news-grid">{% for item in posts %}{% if not topic or item.topic == topic.slug %}<a href="/{{ item.topic }}/{{ item.slug }}/"><strong>{{ item.title | escape }}</strong><p>{{ item.summary | escape }}</p></a>{% endif %}{% endfor %}</section>
+<p class="lede">Khám phá các bài viết về marketing, AI và công nghệ theo chuyên mục.</p>
+{% include "tabs.njk" %}
+<div class="cards">
+{% for item in posts %}{% if not topic or item.category == topic.slug %}{% include "card.njk" %}{% endif %}{% endfor %}
+</div>
