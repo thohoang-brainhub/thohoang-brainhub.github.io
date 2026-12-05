@@ -9,7 +9,7 @@ eleventyComputed:
   title: "{{ post.title }}"
   description: "{{ post.summary }}"
 ---
-<nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><a href="/tin-tuc/">Tin tức</a><a href="/{{ post.category }}/">{{ post.categoryName | escape }}</a><span aria-current="page">{{ post.title | escape }}</span></nav>
+<nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><a href="/tin-tuc/">Tin tức</a>{% if post.category != "cong-nghe" %}<a href="/{{ post.category }}/">{{ post.categoryName | escape }}</a>{% else %}<span>{{ post.categoryName | escape }}</span>{% endif %}<span aria-current="page">{{ post.title | escape }}</span></nav>
 <article class="reading">
   <span class="eyebrow" data-pagefind-meta="category">{{ post.categoryName | escape }}</span>
   <h1>{{ post.title | escape }}</h1>
@@ -30,7 +30,7 @@ eleventyComputed:
   </div>
 </nav>
 <aside class="related" aria-label="Đọc tiếp">
-  <div class="category-heading"><h2>Bài viết liên quan</h2><a href="/{{ post.category }}/">Xem chuyên mục →</a></div>
+  <div class="category-heading"><h2>Bài viết liên quan</h2>{% if post.category != "cong-nghe" %}<a href="/{{ post.category }}/">Xem chuyên mục →</a>{% endif %}</div>
   <div class="cards">{% set count = 0 %}{% for item in posts %}{% if item.category == post.category and item.url != post.url and count < 3 %}{% set count = count + 1 %}{% include "card.njk" %}{% endif %}{% endfor %}</div>
 </aside>
 
