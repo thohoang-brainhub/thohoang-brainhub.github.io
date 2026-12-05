@@ -5,6 +5,46 @@ module.exports = function(config) {
     "node_modules/@fontsource/lexend/files/lexend-latin-400-normal.woff2": "assets/latin.woff2"
   });
 
+  config.addWatchTarget("./content/articles/");
+  config.addFilter("articleSchema", (post, site, topics) => {
+    const url = site.base + post.url;
+    const categoryName = topics.find(topic => topic.slug === post.category)?.name || post.category;
+    const author = { "@type": "Person", name: "Thọ Hoàng", url: site.base + "/gioi-thieu/" };
+    const breadcrumbs = [
+      ["Trang chủ", "/"],
+      [categoryName, "/" + post.category + "/"],
+      [post.title, post.url]
+    ];
+    return JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": url + "#article",
+          url,
+          mainEntityOfPage: { "@type": "WebPage", "@id": url },
+          headline: post.title,
+          description: post.summary,
+          author,
+          articleSection: categoryName,
+          keywords: post.tags,
+          inLanguage: "vi",
+          datePublished: post.datePublished || undefined,
+          dateModified: post.dateModified || undefined
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: breadcrumbs.map(([name, path], index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name,
+            item: site.base + path
+          }))
+        }
+      ]
+    }).replace(/</g, "\\u003c");
+  });
+
   const markdown = require("markdown-it")();
   const renderLink = markdown.renderer.rules.link_open;
   markdown.renderer.rules.link_open = (tokens, index, options, env, renderer) => {

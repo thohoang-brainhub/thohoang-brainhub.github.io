@@ -2,5 +2,26 @@
 layout: base.njk
 title: Kiến thức và công cụ thực hành
 ---
-<h1>Marketing và AI trong công việc hằng ngày</h1><p>Thọ Hoàng chia sẻ cách đo hiệu quả marketing, thiết kế quy trình AI và chọn công cụ cho doanh nghiệp nhỏ.</p><div class="buttons"><a class="cta" href="#kien-thuc">Khám phá kiến thức</a><a href="/tai-nguyen/">Nhận bộ tài nguyên</a></div><h2 id="kien-thuc">Năm chuyên mục</h2><section>{% for t in topics %}<a href="/{{t.slug}}/"><strong>{{t.name}}</strong><br>{{t.desc}}</a>{% endfor %}</section><h2>Bài viết nổi bật</h2><section>{% for p in posts %}<a href="/{{p.topic}}/{{p.slug}}/">{{p.title}}</a>{% endfor %}</section>
-<p><a class="cta" href="/tin-tuc/">Xem tất cả tin tức</a></p>
+<h1>Marketing và AI trong công việc hằng ngày</h1>
+<p>Thọ Hoàng chia sẻ cách đo hiệu quả marketing, thiết kế quy trình AI và chọn công cụ cho doanh nghiệp nhỏ.</p>
+<nav class="category-nav" aria-label="Chuyên mục">
+{% for topic in topics %}<a href="#{{ topic.slug }}">{{ topic.name | escape }}</a>{% endfor %}
+</nav>
+{% for topic in topics %}
+<section class="home-category" id="{{ topic.slug }}" aria-labelledby="heading-{{ topic.slug }}">
+  <div class="category-heading">
+    <h2 id="heading-{{ topic.slug }}">{{ topic.name | escape }}</h2>
+    <a href="/{{ topic.slug }}/" aria-label="Xem tất cả bài {{ topic.name | escape }}">Xem tất cả</a>
+  </div>
+  <div class="home-posts">
+    {% set shown = 0 %}
+    {% for post in posts %}
+      {% if post.category == topic.slug and shown < 6 %}
+      {% set shown = shown + 1 %}
+      <a href="{{ post.url }}"><strong>{{ post.title | escape }}</strong><p>{{ post.summary | escape }}</p></a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+<div class="buttons"><a class="cta" href="/tin-tuc/">Xem tất cả bài viết</a><a href="/tai-nguyen/">Nhận bộ tài nguyên</a></div>

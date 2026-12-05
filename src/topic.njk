@@ -13,4 +13,4 @@ eleventyComputed:
 <h1>{{ topic.name | escape }}</h1>
 <p>{{ topic.desc | escape }}</p>
 <h2>Bài viết trong chuyên mục</h2>
-<section class="news-grid">{% for item in posts %}{% if not topic or item.topic == topic.slug %}<a href="/{{ item.topic }}/{{ item.slug }}/"><strong>{{ item.title | escape }}</strong><p>{{ item.summary | escape }}</p></a>{% endif %}{% endfor %}</section>
+<section class="news-grid">{% for item in posts %}{% if not topic or item.category == topic.slug %}<a href="{{ item.url }}"><strong>{{ item.title | escape }}</strong><p>{{ item.summary | escape }}</p></a>{% endif %}{% endfor %}</section>
