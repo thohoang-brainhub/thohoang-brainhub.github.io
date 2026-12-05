@@ -1,1 +1,22 @@
-[{"name": "Marketing", "slug": "marketing", "desc": "Đo hiệu quả chiến dịch"}, {"name": "AI Agent", "slug": "ai-agent", "desc": "Thiết kế luồng duyệt nội dung"}, {"name": "Local AI", "slug": "local-ai", "desc": "Thử nghiệm hỏi đáp tài liệu nội bộ"}, {"name": "Review", "slug": "review", "desc": "So sánh chi phí sử dụng công cụ"}, {"name": "Công nghệ", "slug": "cong-nghe", "desc": "Kiểm tra một lần xuất bản website"}]
+[
+  {
+    "name": "Marketing",
+    "slug": "marketing",
+    "desc": "Đo hiệu quả chiến dịch"
+  },
+  {
+    "name": "AI Agent",
+    "slug": "ai-agent",
+    "desc": "Tác nhân AI, tự động hóa và mô hình chạy trên thiết bị."
+  },
+  {
+    "name": "Review",
+    "slug": "review",
+    "desc": "So sánh chi phí sử dụng công cụ"
+  },
+  {
+    "name": "Công nghệ",
+    "slug": "cong-nghe",
+    "desc": "Kiểm tra một lần xuất bản website"
+  }
+]
