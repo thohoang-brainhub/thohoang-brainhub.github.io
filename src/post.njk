@@ -40,6 +40,56 @@ eleventyComputed:
       </ul>
       <div class="author-note"><strong><a href="/gioi-thieu/">Thọ Hoàng</a></strong><p>Chia sẻ kinh nghiệm triển khai marketing, SEO và AI trong công việc.</p></div>
     </article>
+    <div class="post-feedback" data-pagefind-ignore style="margin-top:24px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <strong>Bài viết này có hữu ích với bạn không?</strong>
+      <div class="buttons" style="display:flex;gap:10px;">
+        <button type="button" class="button secondary" id="btn-like" aria-pressed="false">👍 Hữu ích <span id="like-count">0</span></button>
+        <button type="button" class="button secondary" id="btn-dislike" aria-pressed="false">👎 Chưa hữu ích <span id="dislike-count">0</span></button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var key = "brainhub_feedback:" + {{ page.url | dump | safe }};
+        var likeBtn = document.getElementById("btn-like");
+        var dislikeBtn = document.getElementById("btn-dislike");
+        var likeCountEl = document.getElementById("like-count");
+        var dislikeCountEl = document.getElementById("dislike-count");
+        if (!likeBtn || !dislikeBtn) return;
+
+        var state = { vote: null, likes: 0, dislikes: 0 };
+        try {
+          var saved = JSON.parse(localStorage.getItem(key) || "null");
+          if (saved && typeof saved === "object") state = saved;
+        } catch (e) {}
+
+        function render() {
+          likeCountEl.textContent = state.likes;
+          dislikeCountEl.textContent = state.dislikes;
+          likeBtn.setAttribute("aria-pressed", state.vote === "like" ? "true" : "false");
+          dislikeBtn.setAttribute("aria-pressed", state.vote === "dislike" ? "true" : "false");
+          likeBtn.style.outline = state.vote === "like" ? "2px solid currentColor" : "";
+          dislikeBtn.style.outline = state.vote === "dislike" ? "2px solid currentColor" : "";
+        }
+
+        function vote(type) {
+          if (state.vote === type) {
+            state[type === "like" ? "likes" : "dislikes"] = Math.max(0, state[type === "like" ? "likes" : "dislikes"] - 1);
+            state.vote = null;
+          } else {
+            if (state.vote === "like") state.likes = Math.max(0, state.likes - 1);
+            if (state.vote === "dislike") state.dislikes = Math.max(0, state.dislikes - 1);
+            state[type === "like" ? "likes" : "dislikes"] += 1;
+            state.vote = type;
+          }
+          try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+          render();
+        }
+
+        likeBtn.addEventListener("click", function () { vote("like"); });
+        dislikeBtn.addEventListener("click", function () { vote("dislike"); });
+        render();
+      })();
+    </script>
     <nav class="post-share" aria-label="Chia sẻ bài viết" data-pagefind-ignore>
       <strong>Chia sẻ bài viết</strong>
       <div class="buttons">
