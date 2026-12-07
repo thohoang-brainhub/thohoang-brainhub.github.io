@@ -38,13 +38,13 @@ eleventyComputed:
       <ul class="post-tags" aria-label="Thẻ bài viết">
       {% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}
       </ul>
-      <div class="author-note"><strong><a href="/gioi-thieu/">Thọ Hoàng</a></strong><p>Chia sẻ kinh nghiệm triển khai marketing, SEO và AI trong công việc.</p></div>
+      <div class="author-note"><strong><a href="/gioi-thieu/">Thọ Hoàng</a></strong><p>Mình là Thọ Hoàng, hiện làm việc trong lĩnh vực marketing. Mình thích tìm hiểu về Content, SEO và cách ứng dụng AI vào công việc hằng ngày. Đây là nơi mình chia sẻ những điều học được, trải nghiệm thực tế và cùng mọi người trao đổi để làm nghề tốt hơn.</p></div>
     </article>
     <div class="post-feedback" data-pagefind-ignore style="margin-top:24px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
       <strong>Bài viết này có hữu ích với bạn không?</strong>
       <div class="buttons" style="display:flex;gap:10px;">
-        <button type="button" class="button secondary" id="btn-like" aria-pressed="false">👍 Hữu ích <span id="like-count">0</span></button>
-        <button type="button" class="button secondary" id="btn-dislike" aria-pressed="false">👎 Chưa hữu ích <span id="dislike-count">0</span></button>
+        <button type="button" class="button secondary" id="btn-like" aria-label="Hữu ích" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span id="like-count">0</span></button>
+        <button type="button" class="button secondary" id="btn-dislike" aria-label="Chưa hữu ích" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg><span id="dislike-count">0</span></button>
       </div>
     </div>
     <script>
