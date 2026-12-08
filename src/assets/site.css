@@ -25,7 +25,8 @@ a:hover, .active, a[aria-current="page"] { color: var(--orange); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
-img, video, iframe { max-width: 100%; }
+img, video, iframe { max-width: 100%; height: auto; }
+.prose img { display: block; width: 100%; height: auto; border-radius: var(--radius); margin: 20px 0; }
 [hidden] { display: none !important; }
 .skip { position: absolute; left: 16px; top: 8px; z-index: 3; background: white; padding: 10px; transform: translateY(-160%); }
 .skip:focus { transform: none; }
