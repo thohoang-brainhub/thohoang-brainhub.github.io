@@ -1,5 +1,5 @@
 const { sign } = require('node:crypto');
-const { writeFileSync } = require('node:fs');
+const { existsSync, readFileSync, writeFileSync } = require('node:fs');
 const posts = require('../src/_data/posts.js');
 const site = require('../src/_data/site.js');
 
@@ -34,6 +34,7 @@ async function rank(token, startDate, endDate) {
   const canonicalPaths = new Map(posts.map(article => [article.url.replace(/\/$/, ''), article.url]));
   const totals = new Map();
   const limit = 10000;
+  const hostnames = [...new Set([new URL(site.base).hostname, 'thohoang-brainhub.github.io'])];
   for (let offset = 0; ; offset += limit) {
     const report = await post('https://analyticsdata.googleapis.com/v1beta/properties/' + property + ':runReport', {
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -41,8 +42,8 @@ async function rank(token, startDate, endDate) {
         dateRanges: [{ startDate, endDate }],
         dimensions: [{ name: 'pagePath' }],
         metrics: [{ name: 'screenPageViews' }],
-        dimensionFilter: { filter: { fieldName: 'hostName', stringFilter: {
-          matchType: 'EXACT', value: new URL(site.base).hostname
+        dimensionFilter: { filter: { fieldName: 'hostName', inListFilter: {
+          values: hostnames
         } } },
         orderBys: [{ dimension: { dimensionName: 'pagePath' } }],
         limit, offset
@@ -57,7 +58,7 @@ async function rank(token, startDate, endDate) {
     if (offset + limit >= report.rowCount || !report.rows?.length) break;
   }
   return [...totals].sort(([a, av], [b, bv]) => bv - av || a.localeCompare(b))
-    .slice(0, 3).map(([url]) => url);
+    .slice(0, 6).map(([url]) => url);
 }
 
 async function main() {
@@ -69,11 +70,18 @@ async function main() {
     throw new Error('Configure both GA4_PROPERTY_ID and GA4_SERVICE_ACCOUNT_JSON.');
   }
   const token = await accessToken();
+  let existing = { allTime: [], lastSevenDays: [] };
+  if (existsSync('src/_data/articleViews.json')) {
+    try { existing = JSON.parse(readFileSync('src/_data/articleViews.json', 'utf8')); } catch {}
+  }
   const [allTime, lastSevenDays] = await Promise.all([
     rank(token, '2020-10-14', 'today'),
     rank(token, '7daysAgo', 'yesterday')
   ]);
-  writeFileSync('src/_data/articleViews.json', JSON.stringify({ allTime, lastSevenDays }));
+  writeFileSync('src/_data/articleViews.json', JSON.stringify({
+    allTime: allTime.length ? allTime : (existing.allTime || []),
+    lastSevenDays: lastSevenDays.length ? lastSevenDays : (existing.lastSevenDays || [])
+  }, null, 2));
 }
 
 main().catch(error => {

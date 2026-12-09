@@ -19,8 +19,8 @@ title: Kiến thức và công cụ thực hành
   </div>
 </section>
 {% set rankings = [
-  { id: "popular", title: "Được Ưa Chuộng", urls: articleViews.allTime },
-  { id: "trending", title: "Đang Hot", urls: articleViews.lastSevenDays }
+  { id: "popular", title: "Được Ưa Chuộng", urls: articleViews.allTime, limit: 6 },
+  { id: "trending", title: "Đang Hot", urls: articleViews.lastSevenDays, limit: 3 }
 ] %}
 {% for ranking in rankings %}
 <section class="home-category" aria-labelledby="heading-{{ ranking.id }}">
@@ -28,7 +28,7 @@ title: Kiến thức và công cụ thực hành
   {% if ranking.urls and ranking.urls.length %}
     <div class="cards">
       {% for url in ranking.urls %}
-        {% if loop.index <= 3 %}
+        {% if loop.index <= ranking.limit %}
           {% for item in posts %}
             {% if item.url == url %}{% include "card.njk" %}{% endif %}
           {% endfor %}
