@@ -1,0 +1,7 @@
+{
+  "topic": "ai-agent",
+  "slug": "mot-ai-agent-hay-nhieu-agent",
+  "title": "Một AI Agent hay nhiều Agent? Hãy nhìn vào chỗ cần bàn giao",
+  "summary": "Chọn một AI Agent hoặc nhiều Agent dựa trên nhu cầu phân quyền, dữ liệu và kiểm tra ở mỗi bước.",
+  "body": "Một quy trình blog có thể gồm đọc brief, tìm nguồn, viết nháp, kiểm tra và đưa vào CMS. Một Agent có thể thực hiện nhiều bước nếu đầu vào rõ và công cụ đã sẵn sàng.\n\n## Khi nào nên tách vai trò?\n\nTách thành nhiều Agent khi mỗi vai trò cần dữ liệu, quyền hoặc tiêu chí riêng. Agent nghiên cứu thu thập nguồn. Agent viết nhận brief và nguồn đã chọn. Agent kiểm tra đối chiếu các tuyên bố với tài liệu gốc. Người biên tập duyệt trước khi xuất bản.\n\n## Mỗi bước cần đầu ra cụ thể\n\nNếu Agent nghiên cứu chỉ gửi “chủ đề này đang được quan tâm”, Agent viết vẫn thiếu căn cứ. Một bàn giao đầy đủ nên có đường dẫn, ý chính và đoạn hỗ trợ từng nhận định.\n\nNguồn: [Brainhub.vn](https://brainhub.vn/)\n"
+}
