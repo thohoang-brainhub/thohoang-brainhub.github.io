@@ -1,0 +1,7 @@
+{
+  "topic": "local-ai",
+  "slug": "rag-va-local-ai",
+  "title": "RAG kết hợp Local AI: Hỏi tài liệu nội bộ và xem ngay căn cứ",
+  "summary": "Kết hợp RAG và Local AI để trả lời câu hỏi dựa trên tài liệu nội bộ và chỉ rõ tài liệu được dùng.",
+  "body": "Một nhân viên hỏi: “Đơn đặt riêng có được đổi trả không?” Với RAG, hệ thống tìm đoạn liên quan trong tài liệu công ty rồi đưa đoạn đó cho mô hình soạn câu trả lời. Local AI có thể đảm nhiệm bước tạo câu trả lời ngay trong hạ tầng nội bộ.\n\n## Kiểm soát phiên bản tài liệu\n\nNếu thư mục có hai chính sách với điều khoản khác nhau, hệ thống có thể chọn nhầm bản cũ. Mỗi tài liệu nên có tên, phiên bản, ngày hiệu lực và trạng thái rõ ràng.\n\n## Đầu ra cần có căn cứ\n\nYêu cầu câu trả lời ngắn kèm tên tài liệu và trang hoặc mục được trích dẫn. Nếu không tìm thấy căn cứ hoặc hai tài liệu mâu thuẫn, chuyển câu hỏi cho người phụ trách.\n\nNguồn: [Brainhub.vn](https://brainhub.vn/)\n"
+}
