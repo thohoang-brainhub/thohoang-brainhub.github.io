@@ -1,0 +1,7 @@
+{
+  "topic": "ai-agent",
+  "slug": "automation-hay-ai-agent",
+  "title": "Khi nào dùng automation, khi nào cần AI Agent?",
+  "summary": "Nếu công việc là “khi có form mới, thêm một dòng vào Google Sheets và báo cho nhân viên”, automation theo quy tắc là đủ. Điều kiện kích hoạt, dữ liệu đầu vào và hành động đều rõ.",
+  "body": "## Khi nào cần AI Agent?\n\nNếu form chứa yêu cầu tự do như “bên em cần vật liệu cho khu vực ẩm, giao gấp trong tuần”, AI có thể đọc nhu cầu, tra danh mục, phát hiện thông tin còn thiếu và đề xuất câu hỏi cho nhân viên kinh doanh. Agent phù hợp khi cần chọn bước tiếp theo dựa trên kết quả vừa tìm được.\n\n## Kết hợp hai cách\n\nAutomation nhận form và lưu dữ liệu. AI xử lý phần câu chữ. Nhân viên duyệt tư vấn và báo giá. Cách chia này giúp bạn biết khâu nào tiết kiệm thời gian và khâu nào cần người chịu trách nhiệm.\n\nNguồn: [Brainhub.vn](https://brainhub.vn/)\n"
+}
