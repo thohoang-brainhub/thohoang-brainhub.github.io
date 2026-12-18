@@ -20,6 +20,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Initialize site source
         if: ${{ hashFiles('package.json') == '' }}
         run: |
@@ -34,7 +36,24 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Resolve publication dates for CMS articles
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+          const directory = 'content/articles';
+          const archive = 'src/_data/article-dates.json';
+          const dates = JSON.parse(fs.readFileSync(archive, 'utf8'));
+          for (const file of fs.readdirSync(directory).filter(name => name.endsWith('.json'))) {
+            if (dates[file]?.datePublished) continue;
+            const path = directory + '/' + file;
+            const history = execFileSync('git', ['log', '--follow', '--format=%aI', '--', path], { encoding: 'utf8' }).trim().split('\n');
+            if (history[0]) dates[file] = { datePublished: history.at(-1), dateModified: history[0] };
+          }
+          fs.writeFileSync(archive, JSON.stringify(dates));
+          NODE
       - name: Refresh article rankings from GA4
+        continue-on-error: true
         run: node scripts/update-article-views.cjs
         env:
           SITE_URL: ${{ vars.SITE_URL }}
