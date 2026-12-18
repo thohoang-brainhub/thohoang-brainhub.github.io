@@ -1,3 +1,4 @@
+<a href="/tin-tuc/"{% if page.url == "/tin-tuc/" %} aria-current="page"{% endif %}>Kiến thức</a>
 {% for entry in topics %}<a href="/{{ entry.slug }}/"{% if page.url == "/" + entry.slug + "/" or post.category == entry.slug %} class="active"{% endif %}>{{ entry.name | escape }}</a>{% endfor %} 
 <a href="/gioi-thieu/"{% if page.url == "/gioi-thieu/" %} aria-current="page"{% endif %}>Giới thiệu</a>
 
