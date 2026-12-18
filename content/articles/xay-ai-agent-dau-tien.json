@@ -1,0 +1,7 @@
+{
+  "topic": "ai-agent",
+  "slug": "xay-ai-agent-dau-tien",
+  "title": "Xây AI Agent đầu tiên từ công việc bạn làm lại mỗi tuần",
+  "summary": "Cách chọn đầu việc, giao nhiệm vụ và đo hiệu quả khi xây AI Agent đầu tiên.",
+  "body": "Hãy chọn một việc có đầu vào sẵn và kết quả dễ kiểm tra. Ví dụ, mỗi thứ Hai bạn tải số liệu từ bảng tính, đối chiếu với tuần trước và viết báo cáo ngắn cho nhóm. Bạn đã có mẫu báo cáo cũ và biết đầu ra phù hợp trông như thế nào.\n\n## Giao việc như hướng dẫn một nhân viên mới\n\nChỉ rõ bảng dữ liệu, kỳ so sánh, chỉ số cần nêu và cách xử lý khi thiếu số liệu. Cho Agent đọc dữ liệu và tạo bản nháp, rồi đối chiếu với báo cáo bạn tự làm trong vài kỳ liên tiếp.\n\n## Đo thời gian và số lỗi phải sửa\n\nNếu bản nháp nhanh hơn nhưng bạn vẫn phải kiểm tra lại từng con số, hãy sửa phần lấy dữ liệu trước. Chỉ mở rộng quyền hoặc tự động hóa bước tiếp theo khi đầu ra đủ ổn định.\n\nNguồn: [Brainhub.vn](https://brainhub.vn/)\n"
+}
