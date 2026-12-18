@@ -1,0 +1,7 @@
+{
+  "topic": "ai-agent",
+  "slug": "ai-agent-doc-ga4-search-console",
+  "title": "AI Agent đọc GA4 và Search Console có thể giúp gì mỗi sáng?",
+  "summary": "Dùng AI Agent đọc GA4 và Search Console để tóm tắt biến động traffic, lượng click và các trang cần kiểm tra.",
+  "body": "Thay vì mở nhiều báo cáo, bạn có thể yêu cầu Agent tóm tắt những trang tăng lượt truy cập, nhóm trang giảm click và vấn đề cần xem trước.\n\n## Đối chiếu trước khi kết luận\n\nKhi click giảm ở một nhóm bài, Agent có thể đối chiếu impressions, CTR và vị trí trung bình. Nếu impressions gần như giữ nguyên nhưng CTR giảm, hãy kiểm tra tiêu đề, cách hiển thị kết quả và thay đổi trên trang tìm kiếm. Các chỉ số này giúp đặt giả thuyết để kiểm tra.\n\n## Bắt đầu với một câu hỏi\n\nHãy hỏi “Tuần này, 5 trang nào mất nhiều click tự nhiên nhất so với tuần trước?” Yêu cầu báo cáo ghi kỳ so sánh, URL và số liệu gốc. Sau đó mới mở rộng sang phân tích nguyên nhân.\n\nNguồn: [Brainhub.vn](https://brainhub.vn/)\n"
+}
