@@ -1,0 +1,7 @@
+{
+  "topic": "ai-agent",
+  "slug": "ai-agent-lam-bao-gia",
+  "title": "Dùng AI Agent làm báo giá, hãy bắt đầu từ khâu đối chiếu",
+  "summary": "AI Agent có thể đọc yêu cầu, đối chiếu bảng giá và soạn báo giá nháp để nhân viên kiểm tra.",
+  "body": "Khách nhắn: “Cho mình báo giá 25 tấm, giao ở Bình Dương, có cắt theo kích thước.” Nhân viên vẫn phải hỏi mã vật liệu, độ dày và quy cách cắt trước khi chốt giá. Agent có thể đọc yêu cầu, đối chiếu bảng giá được duyệt và soạn câu hỏi cho mục còn thiếu.\n\n## Tạo bản nháp có căn cứ\n\nNếu thông tin đã đủ, Agent tạo bản nháp theo mẫu. Mỗi dòng giá cần có mã sản phẩm và phiên bản bảng giá để đối chiếu. Nếu thiếu đơn giá gia công hoặc phí vận chuyển, đánh dấu mục đó chờ xác nhận.\n\n## Cách kiểm tra\n\nLấy 10 yêu cầu thật và so sánh đầu ra với báo giá do nhân viên lập. Kiểm tra mã hàng, số lượng và các dữ liệu còn thiếu trước khi giao thêm quyền cho Agent.\n\nNguồn: [Brainhub.vn](https://brainhub.vn/)\n"
+}
