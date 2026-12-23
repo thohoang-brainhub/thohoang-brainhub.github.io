@@ -7,7 +7,7 @@
   unicode-range: U+0000-00FF;
 }
 :root {
-  --orange: #fc6e34; --blue: #2878ff; --ink: #171a1d; --muted: #697177;
+  --orange: #fc6e34; --button-orange: #bc4615; --button-orange-hover: #a83b10; --blue: #2878ff; --ink: #171a1d; --muted: #697177;
   --paper: #fff; --surface: #f8f9fa; --line: #e5e7eb; --radius: 4px;
   --frame: 1200px; --pad: clamp(16px, 4vw, 48px);
 }
@@ -57,9 +57,9 @@ img, video, iframe { max-width: 100%; height: auto; }
   display: inline-flex; justify-content: center; align-items: center; min-height: 44px;
   padding: 8px 15px; border: 1px solid transparent; border-radius: var(--radius); text-align: center;
 }
-.primary { background: var(--orange); color: var(--ink); border-color: var(--orange); }
+.primary { background: var(--button-orange); color: #fff; border-color: var(--button-orange); }
 .hero .primary { color: #fff; font-size: 1.18rem; font-weight: 700; }
-.primary:hover { background: #ad4318; border-color: #ad4318; color: white; }
+.primary:hover { background: var(--button-orange-hover); border-color: var(--button-orange-hover); color: #fff; }
 .secondary { color: var(--ink); background: transparent; border-color: var(--ink); }
 .secondary:hover { border-color: var(--orange); color: #a4431e; }
 .home-category + .home-category, .related { margin-top: clamp(34px, 6vw, 68px); }
@@ -195,7 +195,7 @@ textarea { resize: vertical; }
 .header-actions .icon-button { border-color: transparent; }
 .header-actions .icon-button:hover { border-color: var(--line); color: var(--accent-text); }
 .header-contact { background: var(--ink); color: white; font-size: .875rem; font-weight: 700; }
-.header-contact:hover, .header-contact[aria-current="page"] { background: var(--orange); color: var(--ink); }
+.header-contact:hover, .header-contact[aria-current="page"] { background: var(--button-orange); color: #fff; }
 .section-kicker {
   color: var(--accent-text);
   font-size: .875rem;
@@ -482,8 +482,8 @@ select {
   font-weight: 700;
 }
 .quick-contact a:hover { background: var(--quiet); color: var(--ink); }
-.quick-contact .quick-call { background: var(--orange); color: var(--ink); }
-.quick-contact .quick-call:hover { background: var(--ink); color: white; }
+.quick-contact .quick-call { background: var(--button-orange); color: #fff; }
+.quick-contact .quick-call:hover { background: var(--button-orange-hover); color: #fff; }
 .site-footer { margin-bottom: calc(74px + env(safe-area-inset-bottom)); }
 @media (max-width: 640px) {
   .quick-contact {
