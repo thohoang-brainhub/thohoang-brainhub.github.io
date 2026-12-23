@@ -1,5 +1,10 @@
 [
   {
+    "name": "SEO/GEO",
+    "slug": "seo-geo",
+    "desc": "Bài viết về SEO kỹ thuật, chiến lược nội dung và cách cải thiện khả năng được tìm thấy trên Google và các công cụ tìm kiếm bằng AI."
+  },
+  {
     "name": "Marketing",
     "slug": "marketing",
     "desc": "Đo hiệu quả chiến dịch"
