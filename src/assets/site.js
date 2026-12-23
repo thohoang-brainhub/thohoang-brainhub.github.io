@@ -122,6 +122,6 @@ if (contact) {
       "",
       fields.get("message")
     ].join("\n"));
-    location.href = `mailto:contact@brainhub.vn?subject=${subject}&body=${body}`;
+    location.href = `${contact.action}?subject=${subject}&body=${body}`;
   });
 }
