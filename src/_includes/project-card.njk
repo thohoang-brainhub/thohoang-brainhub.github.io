@@ -3,7 +3,12 @@
   {% set heading = "h2" if page.url == "/du-an/" else "h3" %}
   <{{ heading }} class="project-card-title"><a href="/du-an/{{ entry.slug }}/">{{ entry.name | escape }}</a></{{ heading }}>
   <p class="project-summary">{{ entry.summary | escape }}</p>
-  {% if entry.metrics %}
+  {% if entry.organicSnapshot %}
+    <p class="project-highlight">
+      <strong>{{ entry.organicSnapshot.top10 }} từ khóa trong top 10</strong>
+      <span>Kết quả tìm kiếm tự nhiên tại Việt Nam · <time datetime="{{ entry.organicSnapshot.date }}">{{ entry.organicSnapshot.dateLabel }}</time></span>
+    </p>
+  {% elif entry.metrics %}
     <p class="project-highlight"><strong>{{ entry.metrics[0].value | escape }}</strong><span>{{ entry.metrics[0].label | escape }}</span></p>
   {% endif %}
   <a class="text-link" href="/du-an/{{ entry.slug }}/" aria-label="Xem dự án {{ entry.name | escape }}">Xem dự án</a>

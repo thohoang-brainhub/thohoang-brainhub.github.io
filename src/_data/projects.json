@@ -1,5 +1,50 @@
 [
   {
+    "slug": "tcbm",
+    "name": "TCBM",
+    "domain": "tcbm.vn",
+    "website": "https://tcbm.vn/",
+    "industry": "Vật liệu xây dựng",
+    "summary": "Tối ưu lại website sau thiết kế, xử lý lỗi lập chỉ mục và xây cụm nội dung xoay quanh sản phẩm, dự án.",
+    "context": "Website Công ty TNHH VLXD Toàn Cầu vừa làm lại nhưng thông tin sản phẩm và dự án còn thiếu. Trang cũng có tình trạng trùng nội dung, lập chỉ mục chậm và nhiều liên kết cần kiểm tra.",
+    "work": [
+      "Hoàn thiện nội dung sản phẩm, dự án và phối hợp với đội Content để lập cụm chủ đề.",
+      "Rà soát URL, tiêu đề, mô tả, thẻ alt, liên kết nội bộ và dung lượng ảnh.",
+      "Kiểm tra sitemap, robots.txt, cấu hình chuyển hướng và các yếu tố nhận diện doanh nghiệp."
+    ],
+    "source": "https://thohoang.my.canva.site/seo-website#page-5",
+    "featured": true,
+    "organicSnapshot": {
+      "date": "2026-03-16",
+      "dateLabel": "16/03/2026",
+      "top100": "1.238",
+      "top10": "340",
+      "top3": "106",
+      "keywords": [
+        {
+          "query": "keo dán gỗ",
+          "position": 1,
+          "volume": "3.600"
+        },
+        {
+          "query": "bảo ôn",
+          "position": 2,
+          "volume": "880"
+        },
+        {
+          "query": "ngói bitum",
+          "position": 3,
+          "volume": "1.000"
+        },
+        {
+          "query": "keo dán tường",
+          "position": 5,
+          "volume": "1.600"
+        }
+      ]
+    }
+  },
+  {
     "slug": "yen-lam",
     "name": "Yên Lâm",
     "domain": "yenlam.com",
@@ -13,15 +58,50 @@
       "Xây kế hoạch nội dung theo nhóm sản phẩm như MDF, plywood, laminate và ván công nghiệp."
     ],
     "metrics": [
-      { "value": "1.000 → 4.759", "label": "Chỉ số tìm kiếm ghi theo Google Search Console, tháng 10/2023 và 10/2025" },
-      { "value": "224 từ khóa", "label": "Trong top 10 ở kỳ thống kê tháng 10/2025, trong đó 67 từ khóa thuộc top 3" }
+      {
+        "value": "1.000 → 4.759",
+        "label": "Chỉ số tìm kiếm ghi theo Google Search Console, tháng 10/2023 và 10/2025"
+      },
+      {
+        "value": "224 từ khóa",
+        "label": "Trong top 10 ở kỳ thống kê tháng 10/2025, trong đó 67 từ khóa thuộc top 3"
+      }
     ],
     "source": "https://thohoang.my.canva.site/seo-website#page-5",
-    "featured": true
+    "featured": true,
+    "organicSnapshot": {
+      "date": "2026-03-16",
+      "dateLabel": "16/03/2026",
+      "top100": "720",
+      "top10": "354",
+      "top3": "126",
+      "keywords": [
+        {
+          "query": "gỗ mdf",
+          "position": 4,
+          "volume": "8.100"
+        },
+        {
+          "query": "laminate",
+          "position": 2,
+          "volume": "3.600"
+        },
+        {
+          "query": "plywood phủ veneer",
+          "position": 1,
+          "volume": "1.300"
+        },
+        {
+          "query": "gỗ công nghiệp",
+          "position": 3,
+          "volume": "2.900"
+        }
+      ]
+    }
   },
   {
     "slug": "fmcorp",
-    "name": "FMCorp",
+    "name": "FMC",
     "domain": "fmcorp.vn",
     "website": "https://fmcorp.vn/",
     "industry": "Compact HPL & vách ngăn vệ sinh",
@@ -33,11 +113,46 @@
       "Theo dõi những trang mang về traffic tự nhiên và đo lượt nhấp vào Hotline, Zalo."
     ],
     "metrics": [
-      { "value": "210 → 408", "label": "Chỉ số tìm kiếm ghi theo Google Search Console, tháng 4 và 7/2026" },
-      { "value": "364 → 619", "label": "Người dùng/tháng theo Google Analytics trong cùng hai kỳ" }
+      {
+        "value": "210 → 408",
+        "label": "Chỉ số tìm kiếm ghi theo Google Search Console, tháng 4 và 7/2026"
+      },
+      {
+        "value": "364 → 619",
+        "label": "Người dùng/tháng theo Google Analytics trong cùng hai kỳ"
+      }
     ],
     "source": "https://thohoang.my.canva.site/seo-website#page-6",
-    "featured": true
+    "featured": true,
+    "organicSnapshot": {
+      "date": "2026-08-10",
+      "dateLabel": "10/08/2026",
+      "top100": "111",
+      "top10": "47",
+      "top3": "4",
+      "keywords": [
+        {
+          "query": "vách ngăn vệ sinh",
+          "position": 8,
+          "volume": "2.900"
+        },
+        {
+          "query": "vách ngăn compact",
+          "position": 6,
+          "volume": "880"
+        },
+        {
+          "query": "tấm compact là gì",
+          "position": 4,
+          "volume": "320"
+        },
+        {
+          "query": "tấm laminate",
+          "position": 9,
+          "volume": "480"
+        }
+      ]
+    }
   },
   {
     "slug": "duong-gia-decor",
@@ -53,22 +168,36 @@
       "Dùng AI hỗ trợ khâu soạn nội dung SEO, tổ chức theo nhóm vật liệu và nhu cầu sử dụng."
     ],
     "source": "https://thohoang.my.canva.site/seo-website#page-7",
-    "featured": true
-  },
-  {
-    "slug": "tcbm",
-    "name": "TCBM",
-    "domain": "tcbm.vn",
-    "website": "https://tcbm.vn/",
-    "industry": "Vật liệu xây dựng",
-    "summary": "Tối ưu lại website sau thiết kế, xử lý lỗi lập chỉ mục và xây cụm nội dung xoay quanh sản phẩm, dự án.",
-    "context": "Website Công ty TNHH VLXD Toàn Cầu vừa làm lại nhưng thông tin sản phẩm và dự án còn thiếu. Trang cũng có tình trạng trùng nội dung, lập chỉ mục chậm và nhiều liên kết cần kiểm tra.",
-    "work": [
-      "Hoàn thiện nội dung sản phẩm, dự án và phối hợp với đội Content để lập cụm chủ đề.",
-      "Rà soát URL, tiêu đề, mô tả, thẻ alt, liên kết nội bộ và dung lượng ảnh.",
-      "Kiểm tra sitemap, robots.txt, cấu hình chuyển hướng và các yếu tố nhận diện doanh nghiệp."
-    ],
-    "source": "https://thohoang.my.canva.site/seo-website#page-5"
+    "featured": false,
+    "organicSnapshot": {
+      "date": "2026-03-16",
+      "dateLabel": "16/03/2026",
+      "top100": "27",
+      "top10": "5",
+      "top3": "3",
+      "keywords": [
+        {
+          "query": "veneer nu óc chó",
+          "position": 3,
+          "volume": "170"
+        },
+        {
+          "query": "veneer nu",
+          "position": 3,
+          "volume": "110"
+        },
+        {
+          "query": "ebony veneer",
+          "position": 8,
+          "volume": "70"
+        },
+        {
+          "query": "okoume veneer",
+          "position": 1,
+          "volume": "30"
+        }
+      ]
+    }
   },
   {
     "slug": "brainhub",

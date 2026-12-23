@@ -24,6 +24,28 @@ eleventyComputed:
     <ul class="service-scope">
       {% for work in project.work %}<li>{{ work | escape }}</li>{% endfor %}
     </ul>
+    {% if project.organicSnapshot %}
+      <h2>Thứ hạng từ khóa tại Việt Nam</h2>
+      <p>Kỳ dữ liệu <time datetime="{{ project.organicSnapshot.date }}">{{ project.organicSnapshot.dateLabel }}</time> theo báo cáo Organic Positions.</p>
+      <dl class="project-metrics">
+        <div><dt>Từ khóa trong top 100</dt><dd>{{ project.organicSnapshot.top100 }}</dd></div>
+        <div><dt>Từ khóa trong top 10</dt><dd>{{ project.organicSnapshot.top10 }}</dd></div>
+        <div><dt>Từ khóa trong top 3</dt><dd>{{ project.organicSnapshot.top3 }}</dd></div>
+      </dl>
+      <div class="table-scroll" role="region" aria-label="Thứ hạng từ khóa tiêu biểu" tabindex="0">
+        <table>
+          <thead>
+            <tr><th scope="col">Từ khóa tiêu biểu</th><th scope="col">Vị trí</th><th scope="col">Lượt tìm kiếm/tháng (ước tính)</th></tr>
+          </thead>
+          <tbody>
+            {% for keyword in project.organicSnapshot.keywords %}
+              <tr><th scope="row">{{ keyword.query | escape }}</th><td>{{ keyword.position }}</td><td>{{ keyword.volume }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="metadata">Mỗi từ khóa được tính một lần theo vị trí cao nhất trong kết quả tìm kiếm tự nhiên của báo cáo.</p>
+    {% endif %}
     {% if project.metrics %}
       <h2>Kết quả được ghi nhận</h2>
       <dl class="project-metrics">
