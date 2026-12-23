@@ -1,0 +1,88 @@
+[
+  {
+    "slug": "yen-lam",
+    "name": "Yên Lâm",
+    "domain": "yenlam.com",
+    "website": "https://yenlam.com/",
+    "industry": "Ván công nghiệp & vật liệu nội thất",
+    "summary": "Lập lộ trình SEO cho website vật liệu nội thất, từ đề xuất chuyển sang WordPress đến kế hoạch nội dung cho MDF, plywood và laminate.",
+    "context": "Website NuxtJS có lỗi on-page và kỹ thuật, thiếu thiết lập Search Console ở thời điểm kiểm tra ban đầu. Một số từ khóa ngách đã có thứ hạng, nhưng cần một cấu trúc dễ quản lý để mở rộng nội dung.",
+    "work": [
+      "Đề xuất thiết kế lại website trên WordPress và xây dựng cấu trúc trang thuận tiện cho quản trị nội dung.",
+      "Audit on-page và SEO kỹ thuật, lập kế hoạch triển khai, dự trù chi phí và xác định cách đo lường.",
+      "Xây kế hoạch nội dung theo nhóm sản phẩm như MDF, plywood, laminate và ván công nghiệp."
+    ],
+    "metrics": [
+      { "value": "1.000 → 4.759", "label": "Chỉ số tìm kiếm ghi theo Google Search Console, tháng 10/2023 và 10/2025" },
+      { "value": "224 từ khóa", "label": "Trong top 10 ở kỳ thống kê tháng 10/2025, trong đó 67 từ khóa thuộc top 3" }
+    ],
+    "source": "https://thohoang.my.canva.site/seo-website#page-5",
+    "featured": true
+  },
+  {
+    "slug": "fmcorp",
+    "name": "FMCorp",
+    "domain": "fmcorp.vn",
+    "website": "https://fmcorp.vn/",
+    "industry": "Compact HPL & vách ngăn vệ sinh",
+    "summary": "Theo dõi SEO cho nhóm sản phẩm Compact HPL, laminate và vách ngăn vệ sinh, từ từ khóa thương mại đến lượt nhấp Hotline và Zalo.",
+    "context": "FMCorp cung cấp Compact HPL và giải pháp vách ngăn cho công trình. Các trang sản phẩm cần được đánh giá theo khả năng tiếp cận khách có nhu cầu mua hàng và tạo lượt liên hệ.",
+    "work": [
+      "Theo dõi thứ hạng, lượt hiển thị và lượt nhấp của các nhóm từ khóa sản phẩm theo tháng.",
+      "Rà soát nội dung và cấu trúc của trang Compact 12 mm theo thông tin khách hàng cần trước khi liên hệ.",
+      "Theo dõi những trang mang về traffic tự nhiên và đo lượt nhấp vào Hotline, Zalo."
+    ],
+    "metrics": [
+      { "value": "210 → 408", "label": "Chỉ số tìm kiếm ghi theo Google Search Console, tháng 4 và 7/2026" },
+      { "value": "364 → 619", "label": "Người dùng/tháng theo Google Analytics trong cùng hai kỳ" }
+    ],
+    "source": "https://thohoang.my.canva.site/seo-website#page-6",
+    "featured": true
+  },
+  {
+    "slug": "duong-gia-decor",
+    "name": "Dương Gia Decor",
+    "domain": "duonggiadecor.com",
+    "website": "https://duonggiadecor.com/",
+    "industry": "Veneer & vật liệu nội thất",
+    "summary": "Xây nền tảng WordPress và định hướng nội dung SEO cho veneer nu, MDF veneer và chỉ veneer dán cạnh.",
+    "context": "Doanh nghiệp mới cần website giới thiệu vật liệu và gia công cho kiến trúc sư, nhà thiết kế nội thất và chủ đầu tư. Với nguồn lực nội dung giới hạn, dự án ưu tiên những nhóm tìm kiếm gắn với sản phẩm và ứng dụng.",
+    "work": [
+      "Thiết kế website WordPress với nền tảng SEO phù hợp để phát triển danh mục và trang sản phẩm.",
+      "Định hướng nội dung theo nhóm veneer nu, MDF veneer và chỉ veneer dán cạnh.",
+      "Dùng AI hỗ trợ khâu soạn nội dung SEO, tổ chức theo nhóm vật liệu và nhu cầu sử dụng."
+    ],
+    "source": "https://thohoang.my.canva.site/seo-website#page-7",
+    "featured": true
+  },
+  {
+    "slug": "tcbm",
+    "name": "TCBM",
+    "domain": "tcbm.vn",
+    "website": "https://tcbm.vn/",
+    "industry": "Vật liệu xây dựng",
+    "summary": "Tối ưu lại website sau thiết kế, xử lý lỗi lập chỉ mục và xây cụm nội dung xoay quanh sản phẩm, dự án.",
+    "context": "Website Công ty TNHH VLXD Toàn Cầu vừa làm lại nhưng thông tin sản phẩm và dự án còn thiếu. Trang cũng có tình trạng trùng nội dung, lập chỉ mục chậm và nhiều liên kết cần kiểm tra.",
+    "work": [
+      "Hoàn thiện nội dung sản phẩm, dự án và phối hợp với đội Content để lập cụm chủ đề.",
+      "Rà soát URL, tiêu đề, mô tả, thẻ alt, liên kết nội bộ và dung lượng ảnh.",
+      "Kiểm tra sitemap, robots.txt, cấu hình chuyển hướng và các yếu tố nhận diện doanh nghiệp."
+    ],
+    "source": "https://thohoang.my.canva.site/seo-website#page-5"
+  },
+  {
+    "slug": "brainhub",
+    "name": "Brainhub",
+    "domain": "brainhub.vn",
+    "website": "https://brainhub.vn/",
+    "industry": "Dự án cá nhân · Kiến thức & công cụ AI",
+    "summary": "Phát triển website kiến thức và triển khai SEO cho trang công cụ xử lý logo Gemini trên ảnh.",
+    "context": "Brainhub là dự án cá nhân kết hợp bài viết chuyên môn về SEO, Marketing, AI với các công cụ để người đọc có thể áp dụng vào công việc.",
+    "work": [
+      "Thiết kế website và triển khai SEO cho trang giới thiệu công cụ xử lý logo Gemini trên ảnh.",
+      "Phát triển nội dung về SEO, Marketing và AI gắn với các tình huống thực hành.",
+      "Dùng AI hỗ trợ quá trình soạn nội dung và triển khai liên kết nhận diện cho website."
+    ],
+    "source": "https://thohoang.my.canva.site/seo-website#page-8"
+  }
+]
