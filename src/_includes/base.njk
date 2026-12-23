@@ -11,7 +11,7 @@
 <meta property="og:image:alt" content="Chân dung Thọ Hoàng">
 {% endif %}
 {% if page.url == "/gioi-thieu/" %}{% include "profile-schema.njk" %}{% endif %}
-{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=footer-rows"><script type="module" src="/assets/site.js?v=quick-contact"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
+{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=footer-columns"><script type="module" src="/assets/site.js?v=quick-contact"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
 <body>
 <a class="skip" href="#main">Đến nội dung</a>
 <header class="site-header">
@@ -33,35 +33,35 @@
 <main class="{% if page.url == "/" %}profile-home{% else %}frame{% endif %}" id="main" data-pagefind-body>{{ content | safe }}</main>
 <footer class="site-footer">
   <div class="frame">
-    <div class="footer-row">
-      <strong>Thọ Hoàng</strong>
-      <p>Tư vấn SEO, GEO và website cho SME tại TP.HCM. Chia sẻ Marketing và AI trên Brainhub.</p>
-    </div>
-    <div class="footer-row">
-      <strong>Kiến thức</strong>
-      <nav class="footer-links" aria-label="Chuyên mục chân trang">
-        <a href="/tin-tuc/">Tất cả bài viết</a>
-        {% for entry in topics %}<a href="/{{ entry.slug }}/">{{ entry.name | escape }}</a>{% endfor %}
-      </nav>
-    </div>
-    <div class="footer-row">
-      <strong>Làm việc cùng tôi</strong>
-      <nav class="footer-links" aria-label="Làm việc cùng tôi">
-        <a href="/#dich-vu">Dịch vụ</a>
-        <a href="/du-an/">Dự án</a>
-        <a href="/gioi-thieu/">Giới thiệu</a>
-      </nav>
-    </div>
-    <div class="footer-row">
-      <strong><a href="/lien-he/">Liên hệ</a></strong>
-      <div>
+    <div class="footer-columns">
+      <div class="footer-column">
+        <strong>Thọ Hoàng</strong>
+        <p>Tư vấn SEO, GEO và website cho SME tại TP.HCM. Chia sẻ Marketing và AI trên Brainhub.</p>
+      </div>
+      <div class="footer-column">
+        <strong>Kiến thức</strong>
+        <nav class="footer-links" aria-label="Chuyên mục chân trang">
+          <a href="/tin-tuc/">Tất cả bài viết</a>
+          {% for entry in topics %}<a href="/{{ entry.slug }}/">{{ entry.name | escape }}</a>{% endfor %}
+        </nav>
+      </div>
+      <div class="footer-column">
+        <strong>Làm việc cùng tôi</strong>
+        <nav class="footer-links" aria-label="Làm việc cùng tôi">
+          <a href="/#dich-vu">Dịch vụ</a>
+          <a href="/du-an/">Dự án</a>
+          <a href="/gioi-thieu/">Giới thiệu</a>
+        </nav>
+      </div>
+      <div class="footer-column">
+        <strong><a href="/lien-he/">Liên hệ</a></strong>
         <address class="footer-contact">
           <span>Phone/<a href="https://zalo.me/0768131298">Zalo</a>: <a href="tel:+84768131298">0768131298</a></span>
           <span>Email: <a href="mailto:thohoang.steve@gmail.com">Thohoang.steve@gmail.com</a></span>
         </address>
-        <p class="copyright">Copyright © 2026 <a href="https://brainhub.vn/">brainhub</a>. All rights reserved.</p>
       </div>
     </div>
+    <p class="copyright">Copyright © 2026 <a href="https://brainhub.vn/">brainhub</a>. All rights reserved.</p>
   </div>
 </footer>
 <nav class="quick-contact" aria-label="Liên hệ nhanh">
