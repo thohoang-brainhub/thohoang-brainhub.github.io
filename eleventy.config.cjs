@@ -1,3 +1,6 @@
+const { mkdir, readFile, writeFile } = require("node:fs/promises");
+const path = require("node:path");
+
 module.exports = function(config) {
   config.addPassthroughCopy("src/assets");
   config.addPassthroughCopy({
@@ -100,6 +103,15 @@ module.exports = function(config) {
       html = html.replace(link.token, '<a href="' + safeHref + '" rel="nofollow">' + safeLabel + '</a>');
     }
     return html;
+  });
+
+  config.on("eleventy.after", async ({ directories, outputMode }) => {
+    if (outputMode !== "fs") return;
+    const source = path.join(directories.input, "_includes", "tho-hoang-portrait.b64");
+    const output = path.join(directories.output, "assets");
+    const portrait = Buffer.from(await readFile(source, "utf8"), "base64");
+    await mkdir(output, { recursive: true });
+    await writeFile(path.join(output, "tho-hoang-portrait.webp"), portrait);
   });
 
   return { dir: { input: "src", output: "_site" } };
