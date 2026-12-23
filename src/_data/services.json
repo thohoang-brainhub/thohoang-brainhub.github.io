@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "seo-geo",
+    "name": "Tư vấn & triển khai SEO/GEO",
+    "shortName": "SEO & GEO",
+    "summary": "Kiểm tra website, lập kế hoạch SEO và cải thiện khả năng thương hiệu được tìm thấy trên Google và các công cụ tìm kiếm bằng AI.",
+    "fit": "Dành cho doanh nghiệp đã có website nhưng chưa biết nên ưu tiên sửa kỹ thuật, xây nội dung hay cải thiện các trang dịch vụ.",
+    "deliverables": [
+      "Rà soát khả năng lập chỉ mục, cấu trúc website và dữ liệu Search Console.",
+      "Lập bản đồ từ khóa theo nhu cầu tìm kiếm và xác định các trang dịch vụ cần ưu tiên.",
+      "Tối ưu nội dung, dữ liệu có cấu trúc và các tín hiệu nhận diện thương hiệu cho Google và AI Search.",
+      "Theo dõi lượt nhấp, yêu cầu liên hệ và dấu hiệu hiện diện thương hiệu trong câu trả lời AI theo bộ câu hỏi phù hợp."
+    ],
+    "prompt": "Gửi URL website, nhóm sản phẩm hoặc dịch vụ ưu tiên và khu vực khách hàng bạn muốn tiếp cận.",
+    "readingUrl": "/marketing/geo-la-gi-generative-engine-optimization/",
+    "readingTitle": "Tìm hiểu GEO là gì"
+  },
+  {
+    "slug": "thiet-ke-website-chuan-seo",
+    "name": "Tư vấn thiết kế website chuẩn SEO",
+    "shortName": "Thiết kế website",
+    "summary": "Lên cấu trúc trang, yêu cầu kỹ thuật và luồng liên hệ trước khi doanh nghiệp xây mới hoặc làm lại website.",
+    "fit": "Dành cho doanh nghiệp chuẩn bị xây website, đổi giao diện hoặc chuyển nền tảng và cần một brief rõ ràng để làm việc với đội thiết kế.",
+    "deliverables": [
+      "Đề xuất sơ đồ trang và cấu trúc URL theo sản phẩm, dịch vụ và nhu cầu tìm kiếm.",
+      "Xác định yêu cầu cho bản di động, tốc độ tải, metadata và các điểm liên hệ.",
+      "Lập danh sách kiểm tra khi nghiệm thu và kế hoạch chuyển hướng URL nếu thay website.",
+      "Xác định các hành động cần đo lường, chẳng hạn như gửi form hoặc nhấp vào số điện thoại."
+    ],
+    "prompt": "Gửi mô tả doanh nghiệp, nền tảng đang dùng và các hành động bạn muốn khách thực hiện trên website."
+  },
+  {
+    "slug": "cham-soc-website",
+    "name": "Chăm sóc website",
+    "shortName": "Chăm sóc website",
+    "summary": "Cập nhật nội dung, theo dõi lỗi kỹ thuật và kiểm tra các điểm liên hệ để website tiếp tục phục vụ khách hàng sau khi ra mắt.",
+    "fit": "Dành cho doanh nghiệp đã có website nhưng thiếu người theo dõi nội dung, lỗi hiển thị và các điểm liên hệ định kỳ.",
+    "deliverables": [
+      "Cập nhật bài viết, trang dịch vụ và thông tin doanh nghiệp theo phạm vi đã thống nhất.",
+      "Rà soát liên kết lỗi, trang không truy cập được và các vấn đề hiển thị thường gặp.",
+      "Kiểm tra biểu mẫu, liên kết gọi điện và các điểm khách hàng dùng để liên hệ.",
+      "Tổng hợp công việc đã xử lý cùng các vấn đề cần ưu tiên ở kỳ tiếp theo."
+    ],
+    "prompt": "Gửi URL, nền tảng website và những hạng mục bạn muốn được hỗ trợ định kỳ."
+  }
+]

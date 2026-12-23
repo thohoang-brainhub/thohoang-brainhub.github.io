@@ -1,9 +1,11 @@
 ---
 layout: base.njk
-title: Hợp tác và liên hệ
+title: Liên hệ tư vấn
+description: Trao đổi với Thọ Hoàng về SEO/GEO, thiết kế website chuẩn SEO và chăm sóc website tại TP.HCM.
 ---
-<h1>Liên hệ Brainhub</h1>
-<p class="lede">Trao đổi về SEO, đào tạo hoặc tự động hóa marketing cùng Thọ Hoàng.</p>
+<p class="section-kicker">TP.HCM</p>
+<h1>Trao đổi với Thọ Hoàng</h1>
+<p class="lede">Gửi tôi địa chỉ website và mục tiêu bạn muốn đạt được. Tôi sẽ trao đổi cùng bạn về các hạng mục nên ưu tiên.</p>
 <div class="contact-grid">
   <div class="panel">
     <h2>Kênh liên hệ</h2>
@@ -11,7 +13,7 @@ title: Hợp tác và liên hệ
     <button type="button" class="button secondary copy-email" data-email="contact@brainhub.vn">Sao chép email</button>
     <p role="status" id="copy-status"></p>
     <a class="button secondary" href="tel:+84768131298">Gọi 076 813 1298</a>
-    <p class="metadata">Brainhub cố gắng phản hồi trong 2 ngày làm việc.</p>
+    <p class="metadata">Tôi cố gắng phản hồi trong 2 ngày làm việc.</p>
     <h2>Mạng xã hội</h2>
     <div class="buttons">
       <a class="button secondary" href="https://www.tiktok.com/@steve.thohoang" target="_blank" rel="noopener noreferrer">TikTok</a>
@@ -23,6 +25,13 @@ title: Hợp tác và liên hệ
     <h2>Soạn tin nhắn</h2>
     <label>Họ tên<input name="name" autocomplete="name" required maxlength="100"></label>
     <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label>Nhu cầu
+      <select name="service">
+        <option value="">Trao đổi chung</option>
+        {% for service in services %}<option value="{{ service.slug }}">{{ service.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Website hiện tại <span class="metadata">Không bắt buộc</span><input name="website" type="text" autocomplete="url" inputmode="url" maxlength="300" placeholder="tenmien.vn"></label>
     <label>Nội dung tin nhắn<textarea name="message" rows="6" maxlength="1500" required></textarea></label>
     <p class="metadata">Biểu mẫu mở bản nháp trong ứng dụng email để bạn kiểm tra và gửi.</p>
     <button class="button primary">Mở bản nháp email</button>

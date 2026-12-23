@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: Dự án SEO
+description: Các dự án SEO website của Thọ Hoàng tại Yên Lâm, FMCorp, Dương Gia Decor, TCBM và Brainhub. Xem phạm vi triển khai và kết quả theo từng kỳ.
+permalink: /du-an/
+---
+<nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-current="page">Dự án</span></nav>
+<section class="project-list" aria-labelledby="projects-heading">
+  <h1 id="projects-heading">Dự án SEO</h1>
+  <p class="lede">Những dự án tôi đã thực hiện cho doanh nghiệp vật liệu xây dựng, nội thất và website kiến thức Brainhub.</p>
+  <div class="project-cards">
+    {% for entry in projects %}{% include "project-card.njk" %}{% endfor %}
+  </div>
+</section>

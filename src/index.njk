@@ -1,58 +1,111 @@
 ---
 layout: base.njk
-title: Kiến thức và công cụ thực hành
+title: Thọ Hoàng – SEO/GEO Specialist cho SME tại TP.HCM
+description: Thọ Hoàng tư vấn và triển khai SEO/GEO cho SME tại TP.HCM, tư vấn thiết kế website chuẩn SEO, chăm sóc website và chia sẻ về Marketing, AI.
 ---
-<div class="hero">
-  <h1>Marketing và AI trong công việc hằng ngày</h1>
-  <p>Thọ Hoàng chia sẻ cách đo hiệu quả marketing, thiết kế quy trình AI và chọn công cụ cho doanh nghiệp nhỏ.</p>
-  <div class="buttons"><a class="button primary" href="/tin-tuc/">Khám phá bài viết</a></div>
-</div>
-<section class="home-category" aria-labelledby="heading-latest">
-  <div class="category-heading">
-    <h2 id="heading-latest">Mới nhất</h2>
-    <a href="/tin-tuc/">Xem tất cả →</a>
-  </div>
-  <div class="cards">
-    {% for item in posts %}
-      {% if loop.index <= 6 %}{% include "card.njk" %}{% endif %}
-    {% endfor %}
-  </div>
-</section>
-{% set rankings = [
-  { id: "popular", title: "Được Ưa Chuộng", urls: articleViews.allTime, limit: 6 },
-  { id: "trending", title: "Đang Hot", urls: articleViews.lastSevenDays, limit: 3 }
-] %}
-{% for ranking in rankings %}
-<section class="home-category" aria-labelledby="heading-{{ ranking.id }}">
-  <div class="category-heading"><h2 id="heading-{{ ranking.id }}">{{ ranking.title }}</h2></div>
-  {% if ranking.urls and ranking.urls.length %}
-    <div class="cards">
-      {% for url in ranking.urls %}
-        {% if loop.index <= ranking.limit %}
-          {% for item in posts %}
-            {% if item.url == url %}{% include "card.njk" %}{% endif %}
-          {% endfor %}
-        {% endif %}
-      {% endfor %}
+<div class="profile-intro">
+  <div class="frame profile-grid">
+    <div class="profile-copy">
+      <p class="section-kicker">Thọ Hoàng <span aria-hidden="true">/</span> SEO Specialist</p>
+      <h1>SEO &amp; GEO cho<br class="desktop-break"> SME tại <em>TP.HCM.</em></h1>
+      <p class="profile-lede">Tôi giúp doanh nghiệp vừa và nhỏ xây website dễ được tìm thấy trên Google và AI Search, đồng thời theo dõi website mang về bao nhiêu lượt liên hệ.</p>
+      <div class="buttons">
+        <a class="button primary" href="/lien-he/">Trao đổi về website của bạn</a>
+        <a class="button profile-secondary" href="#dich-vu">Xem dịch vụ</a>
+      </div>
     </div>
-  {% else %}
-    <p class="lede">Chưa có dữ liệu lượt xem để xếp hạng.</p>
-  {% endif %}
-</section>
-{% endfor %}
-{% for topic in topics %}
-<section class="home-category" id="{{ topic.slug }}" aria-labelledby="heading-{{ topic.slug }}">
-  <div class="category-heading">
-    <h2 id="heading-{{ topic.slug }}">{{ topic.name | escape }}</h2>
-    <a href="/{{ topic.slug }}/" aria-label="Xem tất cả bài {{ topic.name | escape }}">Xem tất cả →</a>
+    <figure class="profile-photo">
+      <img src="/assets/tho-hoang-portrait.webp" alt="Chân dung Thọ Hoàng" width="560" height="1217" fetchpriority="high">
+      <figcaption><strong>Thọ Hoàng</strong><span>SEO Specialist &amp; Marketer</span></figcaption>
+    </figure>
   </div>
-  <div class="cards">
-    {% set shown = 0 %}
-    {% for item in posts %}
-      {% if item.category == topic.slug and shown < 3 %}
-        {% set shown = shown + 1 %}{% include "card.njk" %}
-      {% endif %}
+</div>
+
+<section class="frame profile-section" id="dich-vu" aria-labelledby="service-heading">
+  <div class="profile-section-head">
+    <div><p class="section-kicker">Dịch vụ</p><h2 id="service-heading">Tôi có thể giúp gì cho website của bạn?</h2></div>
+  </div>
+  <div class="service-cards">
+    {% for service in services %}
+      <article class="service-card{% if loop.first %} service-featured{% endif %}">
+        <h3><a href="/dich-vu/{{ service.slug }}/">{{ service.name }}</a></h3>
+        <p>{{ service.summary }}</p>
+        <a class="text-link" href="/dich-vu/{{ service.slug }}/" aria-label="Xem phạm vi {{ service.name }}">Xem phạm vi</a>
+      </article>
     {% endfor %}
   </div>
 </section>
-{% endfor %}
+
+<section class="frame profile-section project-home" aria-labelledby="featured-projects-heading">
+  <div class="profile-section-head">
+    <h2 id="featured-projects-heading">Dự án SEO tiêu biểu</h2>
+    <a class="text-link" href="/du-an/">Xem tất cả dự án</a>
+  </div>
+  <div class="project-cards">
+    {% for entry in projects %}{% if entry.featured %}{% include "project-card.njk" %}{% endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="profile-about" aria-labelledby="about-heading">
+  <div class="frame profile-section profile-about-grid">
+    <div>
+      <p class="section-kicker">Về tôi</p>
+      <h2 id="about-heading">SEO dưới góc nhìn của một marketer.</h2>
+    </div>
+    <div>
+      <p>Tôi có hơn 5 năm kinh nghiệm marketing, trong đó có thời gian làm việc với doanh nghiệp vật liệu xây dựng và nội thất. Khi bắt đầu một dự án, tôi tìm hiểu khách hàng cần gì, trang nào cần ưu tiên và doanh nghiệp đang đo lượt liên hệ ra sao.</p>
+      <p>Tôi cũng xây dựng Brainhub để chia sẻ cách dùng AI trong công việc marketing, từ nghiên cứu nội dung đến đọc dữ liệu GA4 và Search Console.</p>
+      <div class="inline-links"><a class="text-link" href="/gioi-thieu/">Về Thọ Hoàng</a><a class="text-link" href="https://thohoang.my.canva.site/">Xem portfolio</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="frame profile-section profile-knowledge" id="kien-thuc" aria-labelledby="knowledge-heading">
+  <div class="profile-section-head">
+    <div><p class="section-kicker">Brainhub</p><h2 id="knowledge-heading">Góc chia sẻ SEO, Marketing &amp; AI</h2></div>
+    <a class="text-link" href="/tin-tuc/">Xem thư viện bài viết</a>
+  </div>
+  <nav class="knowledge-topics" aria-label="Chủ đề kiến thức">
+    {% for topic in topics %}<a href="/{{ topic.slug }}/">{{ topic.name | escape }}</a>{% endfor %}
+  </nav>
+  <section class="home-category" aria-labelledby="heading-latest">
+    <h3 id="heading-latest">Mới nhất</h3>
+    <div class="cards">
+      {% for item in posts %}{% if loop.index <= 6 %}{% include "card.njk" %}{% endif %}{% endfor %}
+    </div>
+  </section>
+  {% set rankings = [
+    { id: "popular", title: "Được Ưa Chuộng", urls: articleViews.allTime },
+    { id: "trending", title: "Đang Hot", urls: articleViews.lastSevenDays }
+  ] %}
+  <div class="knowledge-rankings">
+    {% for ranking in rankings %}
+      <section aria-labelledby="heading-{{ ranking.id }}">
+        <h3 id="heading-{{ ranking.id }}">{{ ranking.title }}</h3>
+        {% if ranking.urls and ranking.urls.length %}
+          <ul>
+            {% set shown = 0 %}
+            {% for url in ranking.urls %}
+              {% for item in posts %}
+                {% if item.url == url and shown < 3 %}
+                  <li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>
+                  {% set shown = shown + 1 %}
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="metadata">Chưa có dữ liệu lượt xem để xếp hạng.</p>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="frame profile-closing" aria-labelledby="closing-heading">
+  <div>
+    <h2 id="closing-heading">Bạn đang muốn cải thiện website ở đâu?</h2>
+    <p>Gửi tôi địa chỉ website và mục tiêu kinh doanh để cùng xác định việc nên làm trước.</p>
+    <a class="button primary" href="/lien-he/">Liên hệ Thọ Hoàng</a>
+  </div>
+</section>

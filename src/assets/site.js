@@ -104,10 +104,24 @@ copyEmail?.addEventListener("click", async () => {
 });
 
 const contact = document.querySelector("#contact-form");
-contact?.addEventListener("submit", event => {
-  event.preventDefault();
-  const fields = new FormData(contact);
-  const subject = encodeURIComponent("Liên hệ Brainhub");
-  const body = encodeURIComponent(`Họ tên: ${fields.get("name")}\nEmail: ${fields.get("email")}\n\n${fields.get("message")}`);
-  location.href = `mailto:contact@brainhub.vn?subject=${subject}&body=${body}`;
-});
+if (contact) {
+  const service = contact.elements.namedItem("service");
+  const requestedService = new URLSearchParams(location.search).get("dich-vu");
+  if ([...service.options].some(option => option.value === requestedService)) {
+    service.value = requestedService;
+  }
+  contact.addEventListener("submit", event => {
+    event.preventDefault();
+    const fields = new FormData(contact);
+    const serviceName = service.value ? service.selectedOptions[0].textContent : "Trao đổi chung";
+    const subject = encodeURIComponent(`Tư vấn cùng Thọ Hoàng – ${serviceName}`);
+    const body = encodeURIComponent([
+      `Họ tên: ${fields.get("name")}`,
+      `Email: ${fields.get("email")}`,
+      `Website: ${fields.get("website") || "Chưa cung cấp"}`,
+      "",
+      fields.get("message")
+    ].join("\n"));
+    location.href = `mailto:contact@brainhub.vn?subject=${subject}&body=${body}`;
+  });
+}

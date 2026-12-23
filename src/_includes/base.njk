@@ -1,26 +1,42 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ (title or topic.name or post.title) | escape }} | Thọ Hoàng – Brainhub</title><meta name="description" content="{{ (description or topic.desc or post.summary or 'Kiến thức và công cụ cho người làm marketing tại Việt Nam.') | escape }}">{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=studio"><script type="module" src="/assets/site.js"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{% set metaTitle = title or topic.name or post.title %}
+{% set metaDescription = description or topic.desc or post.summary or 'Kiến thức và công cụ cho người làm marketing tại Việt Nam.' %}
+<title>{{ metaTitle | escape }}{% if page.url != "/" %} | Thọ Hoàng{% endif %}</title>
+<meta name="description" content="{{ metaDescription | escape }}">
+{% if page.url == "/" or page.url == "/gioi-thieu/" %}
+<meta property="og:type" content="{% if page.url == "/" %}website{% else %}profile{% endif %}">
+<meta property="og:title" content="{{ metaTitle | escape }}">
+<meta property="og:description" content="{{ metaDescription | escape }}">
+<meta property="og:url" content="{{ site.base }}{{ page.url }}">
+<meta property="og:image" content="{{ site.base }}/assets/tho-hoang-portrait.webp">
+<meta property="og:image:alt" content="Chân dung Thọ Hoàng">
+{% endif %}
+{% if page.url == "/gioi-thieu/" %}{% include "profile-schema.njk" %}{% endif %}
+{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=projects"><script type="module" src="/assets/site.js"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
 <body>
 <a class="skip" href="#main">Đến nội dung</a>
 <header class="site-header">
   <div class="frame header-row">
-    <a class="wordmark" href="/">Thọ Hoàng <b>/ Brainhub</b></a>
+    <a class="wordmark" href="/" aria-label="Thọ Hoàng, trang chủ"><span class="wordmark-mark" aria-hidden="true">TH</span>Thọ Hoàng</a>
     <nav class="desktop-nav" aria-label="Menu chính">{% include "menu.njk" %}</nav>
+    <div class="header-actions">
     <button class="search-open icon-button" type="button" aria-label="Mở tìm kiếm" aria-haspopup="dialog">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
     </button>
+    <a class="button header-contact" href="/lien-he/"{% if page.url == "/lien-he/" %} aria-current="page"{% endif %}>Liên hệ</a>
     <details class="mobile-nav">
       <summary class="icon-button" aria-label="Menu chính"><span aria-hidden="true">☰</span></summary>
       <nav aria-label="Menu điện thoại">{% include "menu.njk" %}<a href="/lien-he/">Liên hệ</a></nav>
     </details>
+    </div>
   </div>
 </header>
-<main class="frame" id="main" data-pagefind-body>{{ content | safe }}</main>
+<main class="{% if page.url == "/" %}profile-home{% else %}frame{% endif %}" id="main" data-pagefind-body>{{ content | safe }}</main>
 <footer class="site-footer">
   <div class="frame">
     <div class="footer-grid">
-      <div><strong>Brainhub — Space to Share</strong><p>Chia sẻ kiến thức marketing, SEO và AI có thể áp dụng vào công việc.</p></div>
-      <nav aria-label="Chuyên mục chân trang"><strong>Chuyên mục</strong>{% for entry in topics %}<a href="/{{ entry.slug }}/">{{ entry.name | escape }}</a>{% endfor %}</nav>
-      <nav aria-label="Kết nối"><strong>Thông tin và kết nối</strong><a href="/gioi-thieu/">Giới thiệu</a><a href="/lien-he/">Liên hệ</a><a href="mailto:contact@brainhub.vn">Contact@brainhub.vn</a></nav>
+      <div><strong>Thọ Hoàng</strong><p>Tư vấn SEO, GEO và website cho SME tại TP.HCM. Chia sẻ Marketing và AI trên Brainhub.</p></div>
+      <nav aria-label="Chuyên mục chân trang"><strong>Kiến thức</strong><a href="/tin-tuc/">Tất cả bài viết</a>{% for entry in topics %}<a href="/{{ entry.slug }}/">{{ entry.name | escape }}</a>{% endfor %}</nav>
+      <nav aria-label="Kết nối"><strong>Làm việc cùng tôi</strong><a href="/#dich-vu">Dịch vụ</a><a href="/du-an/">Dự án</a><a href="/gioi-thieu/">Giới thiệu</a><a href="/lien-he/">Liên hệ</a><a href="mailto:contact@brainhub.vn">Contact@brainhub.vn</a></nav>
     </div>
     <p class="copyright">Copyright © 2026 <a href="https://brainhub.vn/">brainhub</a>. All rights reserved.</p>
   </div>
