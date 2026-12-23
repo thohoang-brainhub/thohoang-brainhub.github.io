@@ -1,0 +1,42 @@
+---
+layout: base.njk
+pagination:
+  data: services
+  size: 1
+  alias: service
+  addAllPagesToCollections: true
+permalink: "/dich-vu/{{ service.slug }}/"
+eleventyComputed:
+  title: "{{ service.name }} tại TP.HCM"
+  description: "{{ service.summary }}"
+---
+<nav class="breadcrumb" aria-label="Đường dẫn">
+  <a href="/">Trang chủ</a><a href="/#dich-vu">Dịch vụ</a><span aria-current="page">{{ service.shortName }}</span>
+</nav>
+<div class="service-detail">
+  <div>
+    <p class="section-kicker">Dành cho SME tại TP.HCM</p>
+    <h1>{{ service.name }}</h1>
+    <p class="lede">{{ service.summary }}</p>
+    <h2>Phù hợp với doanh nghiệp nào?</h2>
+    <p>{{ service.fit }}</p>
+    <h2>Phạm vi công việc</h2>
+    <ul class="service-scope">
+      {% for deliverable in service.deliverables %}<li>{{ deliverable }}</li>{% endfor %}
+    </ul>
+    {% if service.readingUrl %}
+    <div class="inline-links">
+      <a class="text-link" href="{{ service.readingUrl }}">{{ service.readingTitle }}</a>
+      <a class="text-link" href="/du-an/">Xem các dự án SEO</a>
+    </div>
+    {% endif %}
+  </div>
+  <aside class="service-aside">
+    <h2>Trao đổi về website của bạn</h2>
+    <p>{{ service.prompt }}</p>
+    <a class="button primary" href="/lien-he/?dich-vu={{ service.slug }}">Trao đổi với Thọ</a>
+    <nav aria-label="Dịch vụ khác">
+      {% for other in services %}{% if other.slug != service.slug %}<a href="/dich-vu/{{ other.slug }}/">{{ other.shortName }}</a>{% endif %}{% endfor %}
+    </nav>
+  </aside>
+</div>
