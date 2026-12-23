@@ -123,20 +123,26 @@ textarea { resize: vertical; }
 .resource-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
 .resource-meta dd { margin: 0; }
 .site-footer { border-top: 1px solid var(--line); }
-.footer-row {
+.footer-columns {
   display: grid;
-  grid-template-columns: minmax(150px, 1fr) minmax(0, 4fr);
-  align-items: baseline;
-  gap: 4px 20px;
-  padding-block: 12px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px clamp(16px, 3vw, 40px);
+  padding-block: clamp(24px, 4vw, 44px);
 }
-.footer-row + .footer-row { border-top: 1px solid var(--line); }
-.footer-row p { color: var(--muted); }
-.footer-links, .footer-contact { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.footer-column { min-width: 0; }
+.footer-column > strong { display: block; margin-bottom: 8px; }
+.footer-column p { color: var(--muted); }
+.footer-links, .footer-contact { display: grid; justify-items: start; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 34px; }
-.footer-contact { font-style: normal; overflow-wrap: anywhere; }
+.footer-contact { gap: 6px; font-style: normal; overflow-wrap: anywhere; }
 .footer-contact a { text-decoration: underline; text-underline-offset: .18em; }
-.copyright { margin-top: 8px; font-size: .8rem; }
+.copyright { border-top: 1px solid var(--line); padding-block: 14px; color: var(--muted); font-size: .8rem; }
+@media (max-width: 900px) {
+  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .footer-columns { grid-template-columns: minmax(0, 1fr); }
+}
 #search-dialog {
   width: min(640px, calc(100% - 32px)); max-width: 640px; max-height: min(85vh, 720px);
   padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink);
@@ -157,7 +163,7 @@ textarea { resize: vertical; }
 }
 @media (max-width: 768px) {
   .header-row { min-height: 64px; gap: 8px; }
-  .cards, .footer-row { grid-template-columns: minmax(0, 1fr); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
   .article-card { padding: 16px; }
   .footer-links a, .toc a, .byline a { min-height: 44px; }
   .breadcrumb > a { display: inline-flex; min-height: 44px; align-items: center; }
