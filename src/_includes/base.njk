@@ -11,7 +11,7 @@
 <meta property="og:image:alt" content="Chân dung Thọ Hoàng">
 {% endif %}
 {% if page.url == "/gioi-thieu/" %}{% include "profile-schema.njk" %}{% endif %}
-{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=projects"><script type="module" src="/assets/site.js?v=contact"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
+{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=quick-contact"><script type="module" src="/assets/site.js?v=quick-contact"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
 <body>
 <a class="skip" href="#main">Đến nội dung</a>
 <header class="site-header">
@@ -41,6 +41,11 @@
     <p class="copyright">Copyright © 2026 <a href="https://brainhub.vn/">brainhub</a>. All rights reserved.</p>
   </div>
 </footer>
+<nav class="quick-contact" aria-label="Liên hệ nhanh">
+  <a class="quick-call" href="tel:+84768131298">Gọi điện</a>
+  <a href="https://zalo.me/0768131298">Zalo</a>
+  <a href="https://www.facebook.com/steve.thohoang/">Facebook</a>
+</nav>
 <dialog id="search-dialog" aria-labelledby="search-title">
   <div class="dialog-heading"><div><h2 id="search-title">Tìm bài viết</h2><p id="search-count" role="status"></p></div>
     <form method="dialog"><button class="icon-button" aria-label="Đóng tìm kiếm">×</button></form>
