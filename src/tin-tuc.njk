@@ -1,10 +1,10 @@
 ---
 layout: base.njk
-title: Tin tức
+title: Kiến thức SEO, Marketing và AI
 ---
-<nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-current="page">Tin tức</span></nav>
-<h1>Tin tức</h1>
-<p class="lede">Khám phá các bài viết về marketing, AI và công nghệ theo chuyên mục.</p>
+<nav class="breadcrumb" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-current="page">Kiến thức</span></nav>
+<h1>Kiến thức</h1>
+<p class="lede">Bài viết của Thọ Hoàng về SEO, Marketing, AI Agent và công cụ dùng trong công việc.</p>
 {% include "tabs.njk" %}
 <div class="cards">
 {% for item in posts %}{% if not topic or item.category == topic.slug %}{% include "card.njk" %}{% endif %}{% endfor %}
