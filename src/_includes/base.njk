@@ -11,7 +11,7 @@
 <meta property="og:image:alt" content="Chân dung Thọ Hoàng">
 {% endif %}
 {% if page.url == "/gioi-thieu/" %}{% include "profile-schema.njk" %}{% endif %}
-{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=projects"><script type="module" src="/assets/site.js"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
+{% if site.base %}<link rel="canonical" href="{{site.base}}{{page.url}}">{% endif %}{% if site.verification %}<meta name="google-site-verification" content="{{site.verification}}">{% endif %}{% if site.ga %}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.ga}}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{site.ga}}');</script>{% endif %}<link rel="stylesheet" href="/assets/site.css?v=projects"><script type="module" src="/assets/site.js?v=contact"></script>{% if post %}<script type="application/ld+json">{{ post | articleSchema(site, topics) | safe }}</script>{% endif %}</head>
 <body>
 <a class="skip" href="#main">Đến nội dung</a>
 <header class="site-header">
@@ -36,7 +36,7 @@
     <div class="footer-grid">
       <div><strong>Thọ Hoàng</strong><p>Tư vấn SEO, GEO và website cho SME tại TP.HCM. Chia sẻ Marketing và AI trên Brainhub.</p></div>
       <nav aria-label="Chuyên mục chân trang"><strong>Kiến thức</strong><a href="/tin-tuc/">Tất cả bài viết</a>{% for entry in topics %}<a href="/{{ entry.slug }}/">{{ entry.name | escape }}</a>{% endfor %}</nav>
-      <nav aria-label="Kết nối"><strong>Làm việc cùng tôi</strong><a href="/#dich-vu">Dịch vụ</a><a href="/du-an/">Dự án</a><a href="/gioi-thieu/">Giới thiệu</a><a href="/lien-he/">Liên hệ</a><a href="mailto:contact@brainhub.vn">Contact@brainhub.vn</a></nav>
+      <nav aria-label="Kết nối"><strong>Làm việc cùng tôi</strong><a href="/#dich-vu">Dịch vụ</a><a href="/du-an/">Dự án</a><a href="/gioi-thieu/">Giới thiệu</a><a href="/lien-he/">Liên hệ</a><a href="mailto:thohoang.steve@gmail.com">thohoang.steve@gmail.com</a><a href="tel:+84768131298">Gọi 0768131298</a><a href="https://zalo.me/0768131298">Zalo 0768131298</a></nav>
     </div>
     <p class="copyright">Copyright © 2026 <a href="https://brainhub.vn/">brainhub</a>. All rights reserved.</p>
   </div>
