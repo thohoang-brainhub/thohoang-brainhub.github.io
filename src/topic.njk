@@ -4,6 +4,7 @@ pagination:
   data: topics
   size: 1
   alias: topic
+  addAllPagesToCollections: true
 permalink: "/{{topic.slug}}/"
 eleventyComputed:
   title: "{{ topic.name }}"
@@ -14,5 +15,9 @@ eleventyComputed:
 <p class="lede">{{ topic.desc | escape }}</p>
 {% include "tabs.njk" %}
 <div class="cards">
-{% for item in posts %}{% if not topic or item.category == topic.slug %}{% include "card.njk" %}{% endif %}{% endfor %}
+{% for item in posts %}
+  {% if item.category == topic.slug or (topic.slug == "seo-geo" and ("SEO" in item.tags or "GEO" in item.tags)) %}
+    {% include "card.njk" %}
+  {% endif %}
+{% endfor %}
 </div>
